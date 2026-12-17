@@ -94,6 +94,23 @@
   input[type="date"]::-webkit-date-and-time-value{text-align:left}
   input:disabled,textarea:disabled{opacity:.42;background:#f4f1ec}
 
+  /* ---------- phone with country code ---------- */
+  .phone-row{display:flex;gap:8px;align-items:stretch}
+  .phone-row input{flex:1 1 auto;min-width:0}
+  .phone-row select{
+    flex:0 0 auto;width:110px;min-height:48px;margin:0;
+    padding:12px 26px 12px 11px;
+    font-family:inherit;font-size:15px;line-height:1.4;font-weight:600;color:var(--ink);
+    background-color:var(--field);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%235c6560' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 9px center;background-size:9px 6px;
+    border:1px solid var(--line);border-radius:12px;
+    -webkit-appearance:none;appearance:none;cursor:pointer;
+    transition:border-color .15s ease,box-shadow .15s ease,background-color .15s ease;
+  }
+  .phone-row select:focus{outline:none;border-color:var(--accent);background-color:#fff;box-shadow:0 0 0 3px rgba(47,58,53,.12)}
+  .phone-row select:disabled{opacity:.42}
+
   /* ---------- section headings (01~04) ---------- */
   .sec{margin-top:24px;padding-top:22px;border-top:1px solid var(--line-soft)}
   .sec-head{display:flex;align-items:center;gap:9px;margin:0 0 12px}
@@ -223,7 +240,28 @@
 
         <div class="field">
           <label for="phone" data-i18n="phone">Phone number</label>
-          <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" data-i18n-placeholder="phPhone" placeholder="e.g. +82 10-0000-0000">
+          <div class="phone-row">
+            <select id="phoneCC" name="phoneCC" aria-label="Country code">
+              <option value="+82" selected>+82 KR</option>
+              <option value="+86">+86 CN</option>
+              <option value="+81">+81 JP</option>
+              <option value="+1">+1 US/CA</option>
+              <option value="+886">+886 TW</option>
+              <option value="+852">+852 HK</option>
+              <option value="+65">+65 SG</option>
+              <option value="+84">+84 VN</option>
+              <option value="+66">+66 TH</option>
+              <option value="+44">+44 UK</option>
+              <option value="+61">+61 AU</option>
+              <option value="+49">+49 DE</option>
+              <option value="+33">+33 FR</option>
+              <option value="other" data-i18n="ccOther">Other</option>
+            </select>
+            <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" data-i18n-placeholder="phPhone" placeholder="10-0000-0000">
+          </div>
+          <div class="other-wrap" id="ccCustomWrap" hidden>
+            <input id="phoneCCCustom" name="phoneCCCustom" type="text" inputmode="tel" maxlength="6" data-i18n-placeholder="phCC" placeholder="+000" aria-label="Country code">
+          </div>
         </div>
 
         <div class="field">
@@ -393,7 +431,8 @@
       lead: "Please fill in the form below before your visit.",
       name: "Name", phName: "Full name",
       birthday: "Birthday", phBirthday: "YYYY-MM-DD (e.g. 1995-08-12)",
-      phone: "Phone number", phPhone: "e.g. +82 10-0000-0000",
+      phone: "Phone number", phPhone: "e.g. 10-0000-0000",
+      ccLabel: "Country code", ccOther: "Other", phCC: "+000",
       whatsapp: "WhatsApp", phWhatsapp: "e.g. +82 10-0000-0000",
       source: "Source of Visit",
       src_ai_search: "AI Search", src_instagram: "Instagram", src_referral: "Referral", src_other: "Other",
@@ -426,6 +465,7 @@
       name: "이름", phName: "이름을 입력해 주세요",
       birthday: "생년월일", phBirthday: "YYYY-MM-DD (예: 1995-08-12)",
       phone: "연락처", phPhone: "예) 010-0000-0000",
+      ccLabel: "국가코드", ccOther: "직접입력", phCC: "+국가코드",
       whatsapp: "왓츠앱", phWhatsapp: "예) +82 10-0000-0000",
       source: "방문 경로",
       src_ai_search: "AI 검색", src_instagram: "인스타그램", src_referral: "지인 소개", src_other: "기타",
@@ -457,7 +497,8 @@
       lead: "ご来院前に以下の問診票をご記入ください。",
       name: "お名前", phName: "お名前をご入力ください",
       birthday: "生年月日", phBirthday: "YYYY-MM-DD (例: 1995-08-12)",
-      phone: "電話番号", phPhone: "例) +82 10-0000-0000",
+      phone: "電話番号", phPhone: "例) 10-0000-0000",
+      ccLabel: "国番号", ccOther: "その他", phCC: "+国番号",
       whatsapp: "WhatsApp", phWhatsapp: "例) +82 10-0000-0000",
       source: "ご来院のきっかけ",
       src_ai_search: "AI検索", src_instagram: "Instagram", src_referral: "知人・ご紹介", src_other: "その他",
@@ -489,7 +530,8 @@
       lead: "到院前请填写以下问诊表。",
       name: "姓名", phName: "请输入姓名",
       birthday: "出生日期", phBirthday: "YYYY-MM-DD (例：1995-08-12)",
-      phone: "电话号码", phPhone: "例）+82 10-0000-0000",
+      phone: "电话号码", phPhone: "例）10-0000-0000",
+      ccLabel: "国家代码", ccOther: "其他", phCC: "+国家代码",
       whatsapp: "微信号 / 小红书号", phWhatsapp: "请输入微信号或小红书号",
       source: "了解渠道",
       src_xiaohongshu: "小红书", src_douyin: "抖音", src_threads: "Threads",
@@ -522,7 +564,8 @@
       lead: "到院前請填寫以下問診表。",
       name: "姓名", phName: "請輸入姓名",
       birthday: "出生日期", phBirthday: "YYYY-MM-DD (例：1995-08-12)",
-      phone: "電話號碼", phPhone: "例）+82 10-0000-0000",
+      phone: "電話號碼", phPhone: "例）10-0000-0000",
+      ccLabel: "國家代碼", ccOther: "其他", phCC: "+國家代碼",
       whatsapp: "微信號 / 小紅書號", phWhatsapp: "請輸入微信號或小紅書號",
       source: "了解渠道",
       src_xiaohongshu: "小紅書", src_douyin: "抖音", src_threads: "Threads",
@@ -554,6 +597,20 @@
 
   var currentLang = "en";
 
+  /* ── Phone country code ─────────────────────────────────────────────── */
+  var CC_DEFAULT = { "en": "+1", "ko": "+82", "ja": "+81", "zh-Hans": "+86", "zh-Hant": "+886" };
+  var ccTouched = false;
+  function syncCC() {
+    var isOther = $("#phoneCC").value === "other";
+    $("#ccCustomWrap").hidden = !isOther;
+    if (!isOther) $("#phoneCCCustom").value = "";
+  }
+  function setCC(v) {
+    var has = $$("#phoneCC option").some(function (o) { return o.value === v; });
+    $("#phoneCC").value = has ? v : "other";
+    syncCC();
+  }
+
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
@@ -578,6 +635,9 @@
     langs.setAttribute("aria-label", lang === "ko" ? "언어" : lang === "ja" ? "言語" : lang.indexOf("zh") === 0 ? "语言" : "Language");
     var other = $("#sourceOther");
     other.setAttribute("aria-label", t.phSourceOther);
+    if (!ccTouched) setCC(CC_DEFAULT[lang] || "+1");
+    $("#phoneCC").setAttribute("aria-label", t.ccLabel);
+    $("#phoneCCCustom").setAttribute("aria-label", t.ccLabel);
 
     $$(".lang-btn").forEach(function (b) {
       b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false");
@@ -641,6 +701,7 @@
   $("#treatmentsNone").addEventListener("change", syncOpts);
   $("#medicationsNone").addEventListener("change", syncOpts);
   $("#allergiesNone").addEventListener("change", syncOpts);
+  $("#phoneCC").addEventListener("change", function () { ccTouched = true; syncCC(); });
 
   /* 06 목/바디 — 목·바디 복수 선택 가능, 관심없음과는 서로 배타 */
   var bodyCbs = $$('input[name="bodyInterest"]');
@@ -701,6 +762,13 @@
     var medicationsLine = txt("medications", "medicationsNone");
     var allergiesLine = txt("allergies", "allergiesNone");
 
+    /* 연락처 — 국가코드 + 번호 (이미 +로 시작하면 그대로) */
+    var ccSel = $("#phoneCC").value;
+    var cc = ccSel === "other" ? val("phoneCCCustom") : ccSel;
+    var phoneRaw = val("phone");
+    var phoneLine = "-";
+    if (phoneRaw) phoneLine = (phoneRaw.charAt(0) === "+" || !cc) ? phoneRaw : cc + " " + phoneRaw;
+
     /* 06 목/바디 관심 — UI 언어와 무관하게 항상 한국어 값으로 전송 */
     var bodyNone = $('input[name="bodyInterest"][value="none"]').checked;
     var bodyKo = [], bodyOrig = [];
@@ -735,7 +803,7 @@
       "선택언어": LANG_LABEL[lang],
       "이름": val("name"),
       "생년월일": val("birthday") || "-",
-      "연락처": val("phone") || "-",
+      "연락처": phoneLine,
       "왓츠앱": val("whatsapp") || "-",
       "방문경로": sourceLine,
       "01 고민 부위": concernLine,
@@ -815,6 +883,8 @@
   $("#againBtn").addEventListener("click", function () {
     form.reset();
     syncOpts();
+    ccTouched = false;
+    setCC(CC_DEFAULT[currentLang] || "+1");
     hideError();
     submitBtn.disabled = false;
     submitBtn.textContent = I18N[currentLang].submit;
