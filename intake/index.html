@@ -225,7 +225,7 @@
 
         <div class="field">
           <label for="birthday" data-i18n="birthday">Birthday</label>
-          <input id="birthday" name="birthday" type="date" min="1900-01-01" autocomplete="bday">
+          <input id="birthday" name="birthday" type="text" inputmode="numeric" maxlength="10" autocomplete="bday" data-i18n-placeholder="phBirthday" placeholder="YYYY-MM-DD (e.g. 1995-08-12)">
         </div>
 
         <div class="field">
@@ -393,7 +393,7 @@
       heading: "Patient Intake Form",
       lead: "Please fill in the form below before your visit.",
       name: "Name", phName: "Full name",
-      birthday: "Birthday",
+      birthday: "Birthday", phBirthday: "YYYY-MM-DD (e.g. 1995-08-12)",
       phone: "Phone number", phPhone: "e.g. +82 10-0000-0000",
       whatsapp: "WhatsApp", phWhatsapp: "e.g. +82 10-0000-0000",
       source: "Source of Visit",
@@ -424,7 +424,7 @@
       heading: "문진표",
       lead: "방문 전에 아래 문진표를 작성해 주세요.",
       name: "이름", phName: "이름을 입력해 주세요",
-      birthday: "생년월일",
+      birthday: "생년월일", phBirthday: "YYYY-MM-DD (예: 1995-08-12)",
       phone: "연락처", phPhone: "예) 010-0000-0000",
       whatsapp: "왓츠앱", phWhatsapp: "예) +82 10-0000-0000",
       source: "방문 경로",
@@ -455,7 +455,7 @@
       heading: "問診票",
       lead: "ご来院前に以下の問診票をご記入ください。",
       name: "お名前", phName: "お名前をご入力ください",
-      birthday: "生年月日",
+      birthday: "生年月日", phBirthday: "YYYY-MM-DD (例: 1995-08-12)",
       phone: "電話番号", phPhone: "例) +82 10-0000-0000",
       whatsapp: "WhatsApp", phWhatsapp: "例) +82 10-0000-0000",
       source: "ご来院のきっかけ",
@@ -486,7 +486,7 @@
       heading: "问诊表",
       lead: "到院前请填写以下问诊表。",
       name: "姓名", phName: "请输入姓名",
-      birthday: "出生日期",
+      birthday: "出生日期", phBirthday: "YYYY-MM-DD (例：1995-08-12)",
       phone: "电话号码", phPhone: "例）+82 10-0000-0000",
       whatsapp: "微信号 / 小红书号", phWhatsapp: "请输入微信号或小红书号",
       source: "了解渠道",
@@ -518,7 +518,7 @@
       heading: "問診表",
       lead: "到院前請填寫以下問診表。",
       name: "姓名", phName: "請輸入姓名",
-      birthday: "出生日期",
+      birthday: "出生日期", phBirthday: "YYYY-MM-DD (例：1995-08-12)",
       phone: "電話號碼", phPhone: "例）+82 10-0000-0000",
       whatsapp: "微信號 / 小紅書號", phWhatsapp: "請輸入微信號或小紅書號",
       source: "了解渠道",
