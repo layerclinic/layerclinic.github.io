@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f7f5f1">
+<title>레이어의원 계좌이체 안내</title>
+<meta name="description" content="레이어의원 계좌이체 안내 — 하나은행 109-910502-68607 예금주 박시진">
+<meta property="og:title" content="레이어의원 계좌이체 안내">
+<meta property="og:description" content="하나은행 109-910502-68607 · 예금주 박시진">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f3a35'/%3E%3Ctext x='32' y='43' font-family='Helvetica,Arial' font-size='30' font-weight='600' fill='%23f7f5f1' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#1f2623;
+    --ink-soft:#5c6560;
+    --line:#e3ded6;
+    --paper:#f7f5f1;
+    --card:#ffffff;
+    --accent:#2f3a35;
+    --accent-ink:#ffffff;
+    --toss:#0064ff;
+    --ok:#1f7a54;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",sans-serif;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+    min-height:100dvh;
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+    padding:max(20px,env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom));
+  }
+  .wrap{width:100%;max-width:430px}
+  .brand{
+    display:flex;align-items:center;gap:8px;
+    font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--ink-soft);font-weight:600;
+    margin:6px 4px 14px;
+  }
+  .brand .dot{width:5px;height:5px;border-radius:50%;background:#b9b0a2;display:inline-block}
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:26px 22px 22px;
+    box-shadow:0 1px 2px rgba(31,38,35,.04),0 10px 30px -18px rgba(31,38,35,.25);
+  }
+  h1{
+    margin:0 0 6px;
+    font-size:21px;
+    line-height:1.35;
+    letter-spacing:-.02em;
+    font-weight:700;
+  }
+  .sub{margin:0 0 22px;font-size:13.5px;line-height:1.6;color:var(--ink-soft)}
+  .account{
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:18px 16px;
+    background:#fcfbf9;
+  }
+  .row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  .row + .row{margin-top:10px;padding-top:10px;border-top:1px solid #eee9e1}
+  .label{font-size:12px;color:var(--ink-soft);flex:0 0 auto}
+  .bank{font-size:14px;font-weight:600}
+  .number{
+    font-size:19px;font-weight:700;letter-spacing:.01em;
+    font-variant-numeric:tabular-nums;
+    font-feature-settings:"tnum" 1;
+    word-break:keep-all;
+  }
+  .holder{font-size:14px;font-weight:600}
+  .actions{margin-top:18px;display:flex;flex-direction:column;gap:10px}
+  button,a.btn{
+    display:flex;align-items:center;justify-content:center;
+    width:100%;min-height:56px;
+    border-radius:14px;
+    font-size:16.5px;font-weight:700;letter-spacing:-.01em;
+    text-decoration:none;
+    border:1px solid transparent;
+    cursor:pointer;
+    font-family:inherit;
+    transition:transform .12s ease,background-color .2s ease,border-color .2s ease;
+  }
+  button:active,a.btn:active{transform:scale(.985)}
+  .copy{background:var(--accent);color:var(--accent-ink)}
+  .copy.done{background:var(--ok)}
+  .toss{background:#ebf3fe;color:var(--toss);border-color:#c8dcfb}
+  .toss small{display:block;font-size:11.5px;font-weight:600;color:#5f83bf;margin-top:3px}
+  .toss .stack{display:flex;flex-direction:column;align-items:center;line-height:1.25}
+  .note{
+    margin:14px 2px 0;
+    font-size:12.5px;line-height:1.65;color:var(--ink-soft);
+  }
+  .foot{
+    margin:18px 4px 0;
+    font-size:11.5px;line-height:1.6;color:#9a938a;text-align:center;
+  }
+  .toast{
+    position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));
+    transform:translate(-50%,14px);
+    background:#222a26;color:#fff;
+    font-size:13.5px;font-weight:600;
+    padding:12px 18px;border-radius:999px;
+    opacity:0;pointer-events:none;
+    transition:opacity .22s ease,transform .22s ease;
+    white-space:nowrap;
+    box-shadow:0 8px 24px -10px rgba(0,0,0,.5);
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .rule{height:1px;background:var(--line);margin:22px 0 0}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><span class="dot"></span>Layer Clinic<span class="dot"></span>레이어의원</div>
+
+  <main class="card">
+    <h1>레이어의원 계좌이체 안내</h1>
+    <p class="sub">아래 계좌로 송금해 주세요. 계좌번호를 복사해 이용하시는 은행 앱에 붙여넣으시면 됩니다.</p>
+
+    <section class="account" aria-label="계좌 정보">
+      <div class="row">
+        <span class="label">은행</span>
+        <span class="bank">하나은행</span>
+      </div>
+      <div class="row">
+        <span class="label">계좌번호</span>
+        <span class="number" id="accountNo">109-910502-68607</span>
+      </div>
+      <div class="row">
+        <span class="label">예금주</span>
+        <span class="holder">박시진</span>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button type="button" class="copy" id="copyBtn" aria-label="계좌번호 복사">
+        <span id="copyLabel">계좌번호 복사</span>
+      </button>
+
+      <a class="btn toss" href="supertoss://send?bank=%ED%95%98%EB%82%98%EC%9D%80%ED%96%89&accountNo=10991050268607">
+        <span class="stack">
+          <span>토스로 바로 송금하기</span>
+          <small>토스 앱이 설치되어 있어야 열립니다</small>
+        </span>
+      </a>
+    </div>
+
+    <p class="note">토스 앱이 없으면 위 복사 버튼을 눌러 이용하시는 은행 앱에 붙여넣기 해 주세요.</p>
+
+    <div class="rule"></div>
+    <p class="foot">레이어의원 · Layer Clinic<br>결제 관련 문의는 데스크로 말씀해 주세요.</p>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">계좌번호가 복사되었습니다</div>
+
+<script>
+(function () {
+  var ACCOUNT = "10991050268607";
+  var btn = document.getElementById("copyBtn");
+  var label = document.getElementById("copyLabel");
+  var toast = document.getElementById("toast");
+  var toastTimer = null;
+  var resetTimer = null;
+
+  function showToast() {
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 2200);
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "0";
+    ta.style.left = "0";
+    ta.style.width = "1px";
+    ta.style.height = "1px";
+    ta.style.padding = "0";
+    ta.style.border = "none";
+    ta.style.outline = "none";
+    ta.style.boxShadow = "none";
+    ta.style.background = "transparent";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+
+    var ok = false;
+    try {
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      ok = document.execCommand("copy");
+    } catch (e) {
+      ok = false;
+    }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function markDone() {
+    btn.classList.add("done");
+    label.textContent = "계좌번호가 복사되었습니다";
+    showToast();
+    clearTimeout(resetTimer);
+    resetTimer = setTimeout(function () {
+      btn.classList.remove("done");
+      label.textContent = "계좌번호 복사";
+    }, 2400);
+  }
+
+  btn.addEventListener("click", function () {
+    // iOS Safari / in-app browsers: clipboard API only works in a user gesture and on https.
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+      navigator.clipboard.writeText(ACCOUNT).then(markDone, function () {
+        if (fallbackCopy(ACCOUNT)) { markDone(); }
+        else { window.prompt("계좌번호를 길게 눌러 복사해 주세요", ACCOUNT); }
+      });
+    } else {
+      if (fallbackCopy(ACCOUNT)) { markDone(); }
+      else { window.prompt("계좌번호를 길게 눌러 복사해 주세요", ACCOUNT); }
+    }
+  });
+})();
+</script>
+</body>
+</html>

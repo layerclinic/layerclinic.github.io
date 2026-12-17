@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f7f5f1">
+<title>Patient Intake Form · LAYER CLINIC</title>
+<meta name="description" content="LAYER CLINIC patient intake form — English, 한국어, 日本語, 中文(简体), 中文(繁體)">
+<meta property="og:title" content="LAYER CLINIC · Patient Intake Form">
+<meta property="og:description" content="레이어의원 외국인 환자용 다국어 문진표">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236b4a3a'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='600' fill='%23f7f5f1' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#1f2623;
+    --ink-soft:#5c6560;
+    --line:#e3ded6;
+    --line-soft:#eee9e1;
+    --paper:#f7f5f1;
+    --card:#ffffff;
+    --field:#fcfbf9;
+    --accent:#2f3a35;
+    --accent-ink:#ffffff;
+    --brown:#6b4a3a;
+    --brown-soft:#f3ede8;
+    --err:#a43c2f;
+    --ok:#1f7a54;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Noto Sans JP","Noto Sans SC","Noto Sans TC","Malgun Gothic",sans-serif;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+    min-height:100dvh;
+    padding:max(18px,env(safe-area-inset-top)) 16px calc(30px + env(safe-area-inset-bottom));
+  }
+  .wrap{width:100%;max-width:460px;margin:0 auto}
+
+  /* ---------- top / brand ---------- */
+  .top{margin:2px 2px 14px}
+  .brand{display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;color:var(--brown)}
+  .brand svg{width:36px;height:36px;flex:0 0 auto;display:block}
+  .wordmark{display:flex;flex-direction:column;align-items:center;line-height:1}
+  .wordmark .wm-main{font-family:Georgia,"Times New Roman",serif;font-size:21px;letter-spacing:.2em;font-weight:600;padding-left:.2em}
+  .wordmark .wm-sub{font-size:8.5px;letter-spacing:.42em;font-weight:600;margin-top:4px;padding-left:.42em;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+
+  .langs{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;justify-content:center;margin-top:14px}
+  .lang-btn{
+    appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink-soft);
+    font:600 11px/1 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+    padding:8px 2px;border-radius:999px;cursor:pointer;letter-spacing:.01em;
+    transition:background-color .15s ease,color .15s ease,border-color .15s ease;
+    white-space:nowrap;min-width:0;
+  }
+  @media (max-width:344px){
+    .langs{display:flex;flex-wrap:wrap;justify-content:center}
+    .lang-btn{padding:8px 10px;font-size:11.5px}
+  }
+  .lang-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .lang-btn:focus-visible{outline:2px solid var(--brown);outline-offset:2px}
+
+  /* ---------- card ---------- */
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:26px 20px 24px;
+    box-shadow:0 1px 2px rgba(31,38,35,.04),0 10px 30px -18px rgba(31,38,35,.25);
+  }
+  .eyebrow{font-size:10.5px;letter-spacing:.22em;font-weight:700;color:var(--brown);text-transform:uppercase;margin:0 0 6px}
+  h1{margin:0 0 6px;font-size:22px;line-height:1.3;letter-spacing:-.02em;font-weight:700;color:var(--ink)}
+  .sub{margin:0 0 20px;font-size:13.5px;line-height:1.6;color:var(--ink-soft)}
+
+  .field{margin:0 0 14px}
+  .field > label{display:block;font-size:13px;font-weight:600;color:var(--ink);margin:0 0 6px;letter-spacing:-.005em}
+  .req{color:var(--brown);margin-left:2px}
+  input[type="text"],input[type="tel"],input[type="date"],textarea{
+    display:block;width:100%;font-family:inherit;font-size:16px;line-height:1.45;color:var(--ink);
+    background:var(--field);border:1px solid var(--line);border-radius:12px;
+    padding:12px 14px;min-height:48px;margin:0;
+    transition:border-color .15s ease,box-shadow .15s ease,background-color .15s ease;
+    -webkit-appearance:none;appearance:none;
+  }
+  input::placeholder,textarea::placeholder{color:#a8a199;opacity:1}
+  input:focus,textarea:focus{outline:none;border-color:var(--accent);background:#fff;box-shadow:0 0 0 3px rgba(47,58,53,.12)}
+  textarea{resize:vertical;min-height:92px}
+  input[type="date"]{min-height:48px}
+  input[type="date"]::-webkit-date-and-time-value{text-align:left}
+  input:disabled,textarea:disabled{opacity:.42;background:#f4f1ec}
+
+  /* ---------- section headings (01~04) ---------- */
+  .sec{margin-top:24px;padding-top:22px;border-top:1px solid var(--line-soft)}
+  .sec-head{display:flex;align-items:center;gap:9px;margin:0 0 12px}
+  .num{
+    flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+    width:25px;height:25px;border-radius:4px;background:var(--brown);color:#fff;
+    font-size:11px;font-weight:700;letter-spacing:.02em;font-variant-numeric:tabular-nums;
+  }
+  .sec-head h2{margin:0;font-size:15px;line-height:1.35;font-weight:700;letter-spacing:-.01em}
+
+  /* ---------- choice stuff ---------- */
+  .choice-label{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;margin:0 0 9px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .opt{
+    display:flex;align-items:center;gap:9px;min-height:46px;padding:10px 12px;
+    border:1px solid var(--line);border-radius:12px;background:var(--field);
+    font-size:14px;font-weight:500;color:var(--ink);cursor:pointer;user-select:none;
+    transition:border-color .15s ease,background-color .15s ease;
+  }
+  .opt input{flex:0 0 auto;width:18px;height:18px;margin:0;accent-color:var(--brown)}
+  .opt.on{border-color:var(--accent);background:#f4f5f3}
+  .opt:focus-within{box-shadow:0 0 0 3px rgba(47,58,53,.12)}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+  .chip{
+    display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px;
+    border:1px solid var(--line);background:var(--field);color:var(--ink);
+    font:500 14px/1.25 inherit;cursor:pointer;user-select:none;
+    transition:background-color .15s ease,color .15s ease,border-color .15s ease;
+  }
+  .chip input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+  .chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .chip:focus-within{outline:2px solid var(--brown);outline-offset:2px}
+
+  .none-label{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--ink-soft);cursor:pointer;user-select:none;float:right;margin-top:-2px}
+  .none-label input{width:17px;height:17px;margin:0;accent-color:var(--brown)}
+  .sec-head .none-label{margin-left:auto;float:none}
+
+  .other-wrap{margin-top:10px}
+  .other-wrap[hidden]{display:none}
+
+  /* ---------- actions ---------- */
+  .privacy{margin:18px 2px 0;font-size:12px;line-height:1.6;color:#8a8379}
+  .submit{
+    display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;
+    margin-top:16px;border-radius:14px;border:1px solid transparent;
+    background:var(--accent);color:var(--accent-ink);
+    font-family:inherit;font-size:16.5px;font-weight:700;letter-spacing:-.01em;cursor:pointer;
+    transition:transform .12s ease,background-color .2s ease,opacity .2s ease;
+  }
+  .submit:active{transform:scale(.985)}
+  .submit:disabled{opacity:.6;cursor:default}
+  .submit:focus-visible{outline:2px solid var(--brown);outline-offset:2px}
+  .form-error{
+    display:none;margin:12px 0 0;padding:11px 13px;border-radius:10px;
+    background:#fbeeeb;border:1px solid #efc8c0;color:var(--err);font-size:13px;line-height:1.5;
+  }
+  .form-error.show{display:block}
+
+  .foot{margin:18px 4px 0;font-size:11.5px;line-height:1.6;color:#9a938a;text-align:center}
+
+  /* ---------- success ---------- */
+  .success{display:none;text-align:center;padding:20px 4px 10px}
+  .success.show{display:block}
+  .success .check{
+    width:64px;height:64px;border-radius:50%;margin:6px auto 18px;
+    background:var(--brown-soft);display:flex;align-items:center;justify-content:center;
+  }
+  .success .check svg{width:30px;height:30px}
+  .success h2{margin:0 0 10px;font-size:21px;letter-spacing:-.02em}
+  .success p{margin:0 0 20px;font-size:14px;line-height:1.65;color:var(--ink-soft)}
+  .staff{margin:0 0 22px;text-align:left;border:1px solid var(--line);border-radius:14px;background:var(--field);overflow:hidden}
+  .staff summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:13px 14px;font-size:12.5px;font-weight:600;color:var(--ink-soft)}
+  .staff summary::-webkit-details-marker{display:none}
+  .staff summary::after{content:'\25BE';margin-left:auto;font-size:12px;color:#a8a199}
+  .staff[open] summary::after{content:'\25B4'}
+  .staff-tag{display:inline-block;padding:2px 6px;border-radius:4px;background:var(--brown);color:#fff;font-size:9.5px;letter-spacing:.08em}
+  .staff dl{margin:0;padding:6px 14px 14px;border-top:1px solid var(--line-soft);display:grid;grid-template-columns:auto 1fr;gap:9px 12px;font-size:13px;line-height:1.45}
+  .staff dt{color:var(--ink-soft);font-weight:600;white-space:nowrap}
+  .staff dd{margin:0;color:var(--ink);word-break:break-word;overflow-wrap:anywhere}
+  .again{
+    display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;
+    border-radius:12px;border:1px solid var(--line);background:var(--field);color:var(--ink);
+    font:600 14px/1 inherit;cursor:pointer;
+  }
+  .again:active{transform:scale(.985)}
+
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <a class="brand" href="#" aria-label="LAYER CLINIC">
+      <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+        <path d="M21.5 4.2C13 3.6 5.8 10.1 5.8 18.8c0 8.9 7.2 16 16 16 8.4 0 15.3-6.5 15.9-14.8" fill="none" stroke="#6b4a3a" stroke-width="3.4" stroke-linecap="round"/>
+        <path d="M21.2 11.6c-4.9 0-8.9 4-8.9 8.9s4 8.9 8.9 8.9 8.9-4 8.9-8.9" fill="none" stroke="#6b4a3a" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <span class="wordmark">
+        <span class="wm-main">LAYER</span>
+        <span class="wm-sub">CLINIC</span>
+      </span>
+    </a>
+
+    <nav class="langs" aria-label="Language" id="langNav">
+      <button type="button" class="lang-btn" data-lang="en" lang="en" aria-pressed="true">English</button>
+      <button type="button" class="lang-btn" data-lang="ko" lang="ko" aria-pressed="false">한국어</button>
+      <button type="button" class="lang-btn" data-lang="ja" lang="ja" aria-pressed="false">日本語</button>
+      <button type="button" class="lang-btn" data-lang="zh-Hans" lang="zh-Hans" aria-pressed="false">中文(简体)</button>
+      <button type="button" class="lang-btn" data-lang="zh-Hant" lang="zh-Hant" aria-pressed="false">中文(繁體)</button>
+    </nav>
+  </header>
+
+  <main class="card">
+    <div id="formView">
+      <div class="eyebrow">LAYER CLINIC</div>
+      <h1 data-i18n="heading">Patient Intake Form</h1>
+      <p class="sub" data-i18n="lead">Please fill in the form below before your visit.</p>
+
+      <form id="intakeForm" novalidate autocomplete="on">
+
+        <div class="field">
+          <label for="name"><span data-i18n="name">Name</span><span class="req">*</span></label>
+          <input id="name" name="name" type="text" autocomplete="name" data-i18n-placeholder="phName" placeholder="Full name" required>
+        </div>
+
+        <div class="field">
+          <label for="birthday" data-i18n="birthday">Birthday</label>
+          <input id="birthday" name="birthday" type="date" min="1900-01-01" autocomplete="bday">
+        </div>
+
+        <div class="field">
+          <label for="phone" data-i18n="phone">Phone number</label>
+          <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" data-i18n-placeholder="phPhone" placeholder="e.g. +82 10-0000-0000">
+        </div>
+
+        <div class="field">
+          <label for="whatsapp">WhatsApp</label>
+          <input id="whatsapp" name="whatsapp" type="text" inputmode="tel" autocomplete="off" data-i18n-placeholder="phWhatsapp" placeholder="e.g. +82 10-0000-0000">
+        </div>
+
+        <section class="sec" aria-labelledby="secSource">
+          <div class="sec-head" style="border:0;padding:0;margin-bottom:10px">
+            <h2 id="secSource" data-i18n="source">Source of Visit</h2>
+          </div>
+          <div class="grid2" role="group" aria-labelledby="secSource">
+            <label class="opt" data-zh-only hidden><input type="checkbox" name="source" value="xiaohongshu"><span data-i18n="src_xiaohongshu">小红书</span></label>
+            <label class="opt" data-zh-only hidden><input type="checkbox" name="source" value="douyin"><span data-i18n="src_douyin">抖音</span></label>
+            <label class="opt" data-zh-only hidden><input type="checkbox" name="source" value="threads"><span data-i18n="src_threads">Threads</span></label>
+            <label class="opt"><input type="checkbox" name="source" value="ai_search"><span data-i18n="src_ai_search">AI Search</span></label>
+            <label class="opt" data-nonzh-only><input type="checkbox" name="source" value="instagram"><span data-i18n="src_instagram">Instagram</span></label>
+            <label class="opt"><input type="checkbox" name="source" value="referral"><span data-i18n="src_referral">Referral</span></label>
+            <label class="opt"><input type="checkbox" name="source" value="other"><span data-i18n="src_other">Other</span></label>
+          </div>
+          <div class="other-wrap" id="sourceOtherWrap" hidden>
+            <input id="sourceOther" name="sourceOther" type="text" data-i18n-placeholder="phSourceOther" placeholder="Please specify" aria-label="Other source of visit">
+          </div>
+        </section>
+
+        <section class="sec" aria-labelledby="sec01">
+          <div class="sec-head">
+            <span class="num">01</span>
+            <h2 id="sec01" data-i18n="sec01">Areas of concern</h2>
+          </div>
+          <div class="chips" role="group" aria-labelledby="sec01" id="concernChips">
+            <label class="chip"><input type="checkbox" name="concern" value="lifting"><span data-i18n="c_lifting">Lifting / Elasticity</span></label>
+            <label class="chip"><input type="checkbox" name="concern" value="pores"><span data-i18n="c_pores">Pores / Skin texture</span></label>
+            <label class="chip"><input type="checkbox" name="concern" value="pigment"><span data-i18n="c_pigment">Pigmentation / Melasma</span></label>
+            <label class="chip"><input type="checkbox" name="concern" value="acne"><span data-i18n="c_acne">Acne / Scars</span></label>
+            <label class="chip"><input type="checkbox" name="concern" value="wrinkles"><span data-i18n="c_wrinkles">Wrinkles / Fine lines</span></label>
+            <label class="chip"><input type="checkbox" name="concern" value="redness"><span data-i18n="c_redness">Redness</span></label>
+            <label class="chip"><input type="checkbox" name="concern" value="brightening"><span data-i18n="c_brightening">Brightening / Tone</span></label>
+          </div>
+          <textarea id="concernsOther" name="concernsOther" rows="3" data-i18n-placeholder="phConcernsOther" placeholder="Tell us about any other concerns"></textarea>
+        </section>
+
+        <section class="sec" aria-labelledby="sec02">
+          <div class="sec-head">
+            <span class="num">02</span>
+            <h2 id="sec02" data-i18n="sec02">Treatment in the past 6 months</h2>
+            <label class="none-label"><input type="checkbox" id="treatmentsNone" name="treatmentsNone"><span data-i18n="none">None</span></label>
+          </div>
+          <textarea id="treatments" name="treatments" rows="3" data-i18n-placeholder="phTreatments" placeholder="e.g. Botox, filler, laser, lifting"></textarea>
+        </section>
+
+        <section class="sec" aria-labelledby="sec03">
+          <div class="sec-head">
+            <span class="num">03</span>
+            <h2 id="sec03" data-i18n="sec03">Current medications</h2>
+            <label class="none-label"><input type="checkbox" id="medicationsNone" name="medicationsNone"><span data-i18n="none">None</span></label>
+          </div>
+          <textarea id="medications" name="medications" rows="3" data-i18n-placeholder="phMedications" placeholder="e.g. oral medication, supplements"></textarea>
+        </section>
+
+        <section class="sec" aria-labelledby="sec04">
+          <div class="sec-head">
+            <span class="num">04</span>
+            <h2 id="sec04" data-i18n="sec04">Allergies or other concerns</h2>
+            <label class="none-label"><input type="checkbox" id="allergiesNone" name="allergiesNone"><span data-i18n="none">None</span></label>
+          </div>
+          <textarea id="allergies" name="allergies" rows="3" data-i18n-placeholder="phAllergies" placeholder="e.g. allergies, pregnancy, medical conditions"></textarea>
+        </section>
+
+        <div class="form-error" id="formError" role="alert" aria-live="assertive"></div>
+
+        <p class="privacy" data-i18n="privacy">Your information is used only for your clinic visit.</p>
+        <button type="submit" class="submit" id="submitBtn" data-i18n="submit">Submit</button>
+      </form>
+    </div>
+
+    <div class="success" id="successView" role="status" aria-live="polite">
+      <div class="check" aria-hidden="true">
+        <svg viewBox="0 0 30 30" fill="none"><path d="M6.5 15.5l5.6 5.6L23.5 9.5" stroke="#6b4a3a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <h2 data-i18n="successTitle">Thank you!</h2>
+      <p data-i18n="successBody">Your form has been submitted. Please wait at the front desk.</p>
+      <details class="staff" id="staffSummary">
+        <summary><span class="staff-tag">STAFF</span><span>접수 확인용 · 한국어 요약</span></summary>
+        <dl id="staffList"></dl>
+      </details>
+      <button type="button" class="again" id="againBtn" data-i18n="again">Submit another response</button>
+    </div>
+  </main>
+
+  <p class="foot">LAYER CLINIC · <span data-i18n="foot">Seoul</span></p>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ── (a) Google Forms (연결된 Google Sheet에 자동 기록) ───────────────── */
+  var FORM_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLSc05P5X5QqqGWmmon2VzwTalvVNwL85Ygx39e5qYGyYDX_q6A/formResponse";
+  var FORM_ENTRY = {
+    "선택언어": "entry.898624724",
+    "이름": "entry.943589761",
+    "생년월일": "entry.523546647",
+    "연락처": "entry.1467291773",
+    "왓츠앱": "entry.1970858960",
+    "방문경로": "entry.1556633107",
+    "01 고민 부위": "entry.1708122133",
+    "02 최근 6개월 시술": "entry.787880938",
+    "03 복용 중인 약": "entry.600422193",
+    "04 알레르기/특이사항": "entry.1466462869"
+  };
+
+  /* ── (b) Formsubmit AJAX endpoint → layerclinickorea@gmail.com 메일 ─────── */
+  var FORMSUBMIT_URL = "https://formsubmit.co/ajax/layerclinickorea@gmail.com";
+
+  /* ── Korean mapping for sheet / email (kept canonical, independent of UI) ── */
+  var KO = {
+    source: {
+      xiaohongshu: "샤오홍슈",
+      douyin: "더우인",
+      threads: "Threads",
+      ai_search: "AI 검색",
+      instagram: "인스타그램",
+      referral: "지인 소개",
+      other: "기타"
+    },
+    concern: {
+      lifting: "리프팅/탄력",
+      pores: "모공/피부결",
+      pigment: "색소/기미",
+      acne: "여드름/흉터",
+      wrinkles: "주름/잔주름",
+      redness: "홍조",
+      brightening: "미백/톤개선"
+    }
+  };
+
+  /* ── Translations ────────────────────────────────────────────────────── */
+  var I18N = {
+    "en": {
+      htmlLang: "en",
+      docTitle: "Patient Intake Form · LAYER CLINIC",
+      heading: "Patient Intake Form",
+      lead: "Please fill in the form below before your visit.",
+      name: "Name", phName: "Full name",
+      birthday: "Birthday",
+      phone: "Phone number", phPhone: "e.g. +82 10-0000-0000",
+      whatsapp: "WhatsApp", phWhatsapp: "e.g. +82 10-0000-0000",
+      source: "Source of Visit",
+      src_ai_search: "AI Search", src_instagram: "Instagram", src_referral: "Referral", src_other: "Other",
+      phSourceOther: "Please specify",
+      sec01: "Areas of concern",
+      c_lifting: "Lifting / Elasticity", c_pores: "Pores / Skin texture", c_pigment: "Pigmentation / Melasma",
+      c_acne: "Acne / Scars", c_wrinkles: "Wrinkles / Fine lines", c_redness: "Redness", c_brightening: "Brightening / Tone",
+      phConcernsOther: "Tell us about any other concerns",
+      sec02: "Treatment in the past 6 months", phTreatments: "e.g. Botox, filler, laser, lifting",
+      sec03: "Current medications", phMedications: "e.g. oral medication, supplements",
+      sec04: "Allergies or other concerns", phAllergies: "e.g. allergies, pregnancy, medical conditions",
+      none: "None",
+      privacy: "Your information is used only for your clinic visit.",
+      submit: "Submit", submitting: "Submitting…",
+      errRequired: "Please enter your name.",
+      errSend: "Something went wrong. Please try again or let the front desk know.",
+      successTitle: "Thank you!",
+      successBody: "Your form has been submitted. Please wait at the front desk.",
+      again: "Submit another response",
+      foot: "Seoul"
+    },
+    "ko": {
+      htmlLang: "ko",
+      docTitle: "문진표 · LAYER CLINIC 레이어의원",
+      heading: "문진표",
+      lead: "방문 전에 아래 문진표를 작성해 주세요.",
+      name: "이름", phName: "이름을 입력해 주세요",
+      birthday: "생년월일",
+      phone: "연락처", phPhone: "예) 010-0000-0000",
+      whatsapp: "왓츠앱", phWhatsapp: "예) +82 10-0000-0000",
+      source: "방문 경로",
+      src_ai_search: "AI 검색", src_instagram: "인스타그램", src_referral: "지인 소개", src_other: "기타",
+      phSourceOther: "내용을 입력해 주세요",
+      sec01: "고민 부위",
+      c_lifting: "리프팅/탄력", c_pores: "모공/피부결", c_pigment: "색소/기미",
+      c_acne: "여드름/흉터", c_wrinkles: "주름/잔주름", c_redness: "홍조", c_brightening: "미백/톤개선",
+      phConcernsOther: "그 밖에 고민이 있다면 적어 주세요",
+      sec02: "최근 6개월 내 시술 이력", phTreatments: "예) 보톡스, 필러, 레이저, 리프팅",
+      sec03: "현재 복용 중인 약", phMedications: "예) 복용 중인 약, 영양제",
+      sec04: "알레르기 및 기타 특이사항", phAllergies: "예) 알레르기, 임신, 질환",
+      none: "없음",
+      privacy: "입력하신 정보는 진료 목적으로만 사용됩니다.",
+      submit: "제출하기", submitting: "제출 중…",
+      errRequired: "이름을 입력해 주세요.",
+      errSend: "전송에 실패했어요. 다시 시도하거나 데스크에 알려 주세요.",
+      successTitle: "감사합니다",
+      successBody: "문진표가 제출되었습니다. 데스크에서 잠시 기다려 주세요.",
+      again: "다시 작성하기",
+      foot: "레이어의원"
+    },
+    "ja": {
+      htmlLang: "ja",
+      docTitle: "問診票 · LAYER CLINIC",
+      heading: "問診票",
+      lead: "ご来院前に以下の問診票をご記入ください。",
+      name: "お名前", phName: "お名前をご入力ください",
+      birthday: "生年月日",
+      phone: "電話番号", phPhone: "例) +82 10-0000-0000",
+      whatsapp: "WhatsApp", phWhatsapp: "例) +82 10-0000-0000",
+      source: "ご来院のきっかけ",
+      src_ai_search: "AI検索", src_instagram: "Instagram", src_referral: "知人・ご紹介", src_other: "その他",
+      phSourceOther: "内容をご記入ください",
+      sec01: "お悩みの部位・内容",
+      c_lifting: "リフトアップ・ハリ", c_pores: "毛穴・肌質", c_pigment: "シミ・そばかす",
+      c_acne: "ニキビ・ニキビ跡", c_wrinkles: "しわ・小じわ", c_redness: "赤み", c_brightening: "美白・トーンアップ",
+      phConcernsOther: "その他のお悩みをご記入ください",
+      sec02: "過去6ヶ月の施術歴", phTreatments: "例）ボトックス、ヒアルロン酸、レーザー、リフトアップ",
+      sec03: "現在服用中の薬", phMedications: "例）内服薬、サプリメント",
+      sec04: "アレルギー・その他特記事項", phAllergies: "例）アレルギー、妊娠、既往歴",
+      none: "なし",
+      privacy: "ご入力いただいた情報は診療の目的にのみ使用いたします。",
+      submit: "送信する", submitting: "送信中…",
+      errRequired: "お名前をご入力ください。",
+      errSend: "送信できませんでした。もう一度お試しいただくか、受付にお知らせください。",
+      successTitle: "ありがとうございます",
+      successBody: "送信が完了しました。受付でお待ちください。",
+      again: "もう一度入力する",
+      foot: "ソウル"
+    },
+    "zh-Hans": {
+      htmlLang: "zh-Hans",
+      docTitle: "问诊表 · LAYER CLINIC",
+      heading: "问诊表",
+      lead: "到院前请填写以下问诊表。",
+      name: "姓名", phName: "请输入姓名",
+      birthday: "出生日期",
+      phone: "电话号码", phPhone: "例）+82 10-0000-0000",
+      whatsapp: "WhatsApp", phWhatsapp: "例）+82 10-0000-0000",
+      source: "了解渠道",
+      src_xiaohongshu: "小红书", src_douyin: "抖音", src_threads: "Threads",
+      src_ai_search: "AI搜索", src_instagram: "Instagram", src_referral: "朋友介绍", src_other: "其他",
+      phSourceOther: "请注明",
+      sec01: "关注部位",
+      c_lifting: "提拉紧致·弹性", c_pores: "毛孔·肤质", c_pigment: "色斑·黄褐斑",
+      c_acne: "痘痘·痘疤", c_wrinkles: "皱纹·细纹", c_redness: "泛红", c_brightening: "美白·提亮",
+      phConcernsOther: "请写下其他困扰",
+      sec02: "最近6个月的施术经历", phTreatments: "例）肉毒素、填充、激光、提拉",
+      sec03: "正在服用的药物", phMedications: "例）口服药、保健品",
+      sec04: "过敏及特殊事项", phAllergies: "例）过敏、怀孕、疾病",
+      none: "无",
+      privacy: "您填写的信息仅用于诊疗。",
+      submit: "提交", submitting: "提交中…",
+      errRequired: "请填写姓名。",
+      errSend: "提交失败。请重试或告知前台。",
+      successTitle: "谢谢",
+      successBody: "问诊表已提交。请在前台稍候。",
+      again: "再填一份",
+      foot: "首尔"
+    },
+    "zh-Hant": {
+      htmlLang: "zh-Hant",
+      docTitle: "問診表 · LAYER CLINIC",
+      heading: "問診表",
+      lead: "到院前請填寫以下問診表。",
+      name: "姓名", phName: "請輸入姓名",
+      birthday: "出生日期",
+      phone: "電話號碼", phPhone: "例）+82 10-0000-0000",
+      whatsapp: "WhatsApp", phWhatsapp: "例）+82 10-0000-0000",
+      source: "了解渠道",
+      src_xiaohongshu: "小紅書", src_douyin: "抖音", src_threads: "Threads",
+      src_ai_search: "AI搜尋", src_instagram: "Instagram", src_referral: "朋友介紹", src_other: "其他",
+      phSourceOther: "請註明",
+      sec01: "關注部位",
+      c_lifting: "拉提緊緻·彈性", c_pores: "毛孔·膚質", c_pigment: "色斑·肝斑",
+      c_acne: "痘痘·痘疤", c_wrinkles: "皺紋·細紋", c_redness: "泛紅", c_brightening: "美白·提亮",
+      phConcernsOther: "請寫下其他困擾",
+      sec02: "最近6個月的療程經歷", phTreatments: "例）肉毒桿菌、填充、雷射、拉提",
+      sec03: "正在服用的藥物", phMedications: "例）口服藥、保健品",
+      sec04: "過敏及特殊事項", phAllergies: "例）過敏、懷孕、疾病",
+      none: "無",
+      privacy: "您填寫的資訊僅用於診療。",
+      submit: "提交", submitting: "提交中…",
+      errRequired: "請填寫姓名。",
+      errSend: "提交失敗。請重試或告知櫃檯。",
+      successTitle: "謝謝",
+      successBody: "問診表已提交。請在櫃檯稍候。",
+      again: "再填一份",
+      foot: "首爾"
+    }
+  };
+
+  var LANG_LABEL = { "en": "English", "ko": "한국어", "ja": "日本語", "zh-Hans": "中文(简体)", "zh-Hant": "中文(繁體)" };
+
+  var currentLang = "en";
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* ── Language switching ─────────────────────────────────────────────── */
+  function setLang(lang) {
+    if (!I18N[lang]) lang = "en";
+    currentLang = lang;
+    var t = I18N[lang];
+    document.documentElement.lang = t.htmlLang;
+    document.title = t.docTitle;
+
+    $$("[data-i18n]").forEach(function (el) {
+      var k = el.getAttribute("data-i18n");
+      if (t[k] != null) el.textContent = t[k];
+    });
+    $$("[data-i18n-placeholder]").forEach(function (el) {
+      var k = el.getAttribute("data-i18n-placeholder");
+      if (t[k] != null) el.setAttribute("placeholder", t[k]);
+    });
+    // aria labels
+    var langs = $("#langNav");
+    langs.setAttribute("aria-label", lang === "ko" ? "언어" : lang === "ja" ? "言語" : lang.indexOf("zh") === 0 ? "语言" : "Language");
+    var other = $("#sourceOther");
+    other.setAttribute("aria-label", t.phSourceOther);
+
+    $$(".lang-btn").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false");
+    });
+
+    var isZh = lang.indexOf("zh") === 0;
+    $$("[data-zh-only]").forEach(function (el) {
+      el.hidden = !isZh;
+      if (!isZh) { var cb = el.querySelector("input"); if (cb) cb.checked = false; }
+    });
+    $$("[data-nonzh-only]").forEach(function (el) {
+      el.hidden = isZh;
+      if (isZh) { var cb = el.querySelector("input"); if (cb) cb.checked = false; }
+    });
+
+    // submit / error text that may currently be shown
+    var btn = $("#submitBtn");
+    if (btn.disabled) btn.textContent = t.submitting;
+    if (errorShowing) showError(errorKind);
+  }
+
+  var errorKind = null;
+  var errorShowing = false;
+  function showError(kind) {
+    var t = I18N[currentLang];
+    errorKind = kind; errorShowing = true;
+    var box = $("#formError");
+    box.textContent = kind === "required" ? t.errRequired : t.errSend;
+    box.classList.add("show");
+  }
+  function hideError() {
+    errorShowing = false; errorKind = null;
+    $("#formError").classList.remove("show");
+  }
+
+  /* ── option state helpers ───────────────────────────────────────────── */
+  function syncOpts() {
+    $$(".opt").forEach(function (el) {
+      var cb = el.querySelector("input");
+      el.classList.toggle("on", cb.checked);
+    });
+    $$(".chip").forEach(function (el) {
+      var cb = el.querySelector("input");
+      el.classList.toggle("on", cb.checked);
+    });
+    // Source "Other" reveal
+    var otherOn = $('input[name="source"][value="other"]').checked;
+    $("#sourceOtherWrap").hidden = !otherOn;
+    if (!otherOn) $("#sourceOther").value = "";
+    // None checkboxes
+    [["treatmentsNone", "treatments"], ["medicationsNone", "medications"], ["allergiesNone", "allergies"]].forEach(function (pair) {
+      var none = $("#" + pair[0]), ta = $("#" + pair[1]);
+      if (none.checked) ta.value = "";
+      ta.disabled = none.checked;
+    });
+  }
+
+  $$('input[name="source"]').forEach(function (cb) { cb.addEventListener("change", syncOpts); });
+  $$('input[name="concern"]').forEach(function (cb) { cb.addEventListener("change", syncOpts); });
+  $("#treatmentsNone").addEventListener("change", syncOpts);
+  $("#medicationsNone").addEventListener("change", syncOpts);
+  $("#allergiesNone").addEventListener("change", syncOpts);
+
+  $$(".lang-btn").forEach(function (b) {
+    b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); });
+  });
+
+  /* ── Submit ─────────────────────────────────────────────────────────── */
+  var form = $("#intakeForm");
+  var submitBtn = $("#submitBtn");
+
+  function nowKstText() {
+    try {
+      return new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date());
+    } catch (e) {
+      return new Date().toLocaleString();
+    }
+  }
+
+  function buildFields() {
+    var lang = currentLang, t = I18N[lang];
+    var checked = function (sel) { return $$(sel + ":checked").map(function (c) { return c.value; }); };
+    var srcKeys = checked('input[name="source"]');
+    var cKeys = checked('input[name="concern"]');
+    var val = function (id) { return $("#" + id).value.trim(); };
+
+    /* 방문경로 — 칩 선택값은 한국어로 매핑해서 전송 */
+    var sourceOther = $("#sourceOtherWrap").hidden ? "" : val("sourceOther");
+    var srcKo = srcKeys.filter(function (k) { return k !== "other"; }).map(function (k) { return KO.source[k]; });
+    if (sourceOther) srcKo.push("기타: " + sourceOther);
+    else if (srcKeys.indexOf("other") >= 0) srcKo.push("기타");
+    var sourceLine = srcKo.join(", ") || "-";
+
+    /* 01 고민 부위 — 칩 선택값은 한국어 매핑 + 직접 입력 원문 */
+    var concernOther = val("concernsOther");
+    var cKo = cKeys.map(function (k) { return KO.concern[k]; }).filter(Boolean);
+    if (concernOther) cKo.push(concernOther);
+    var concernLine = cKo.join(", ") || "-";
+
+    var txt = function (id, noneId) {
+      if ($("#" + noneId).checked) return "없음";
+      var s = val(id);
+      return s || "-";
+    };
+    var treatmentsLine = txt("treatments", "treatmentsNone");
+    var medicationsLine = txt("medications", "medicationsNone");
+    var allergiesLine = txt("allergies", "allergiesNone");
+
+    /* 참고용 원문 — 환자가 선택한 언어 그대로 */
+    var srcOrig = srcKeys.map(function (k) {
+      if (k === "other" && sourceOther) return t.src_other + ": " + sourceOther;
+      return t["src_" + k];
+    }).join(", ") || "-";
+    var cOrig = cKeys.map(function (k) { return t["c_" + k]; });
+    if (concernOther) cOrig.push(concernOther);
+    var raw = "방문경로: " + srcOrig +
+      " | 01 고민 부위: " + (cOrig.join(", ") || "-") +
+      " | 02 최근 6개월 시술: " + ($("#treatmentsNone").checked ? t.none : (val("treatments") || "-")) +
+      " | 03 복용 중인 약: " + ($("#medicationsNone").checked ? t.none : (val("medications") || "-")) +
+      " | 04 알레르기/특이사항: " + ($("#allergiesNone").checked ? t.none : (val("allergies") || "-"));
+
+    return {
+      "_subject": "[레이어의원 문진표] 새 환자 접수",
+      "_template": "table",
+      "_captcha": "false",
+      "접수일시": nowKstText(),
+      "선택언어": LANG_LABEL[lang],
+      "이름": val("name"),
+      "생년월일": val("birthday") || "-",
+      "연락처": val("phone") || "-",
+      "왓츠앱": val("whatsapp") || "-",
+      "방문경로": sourceLine,
+      "01 고민 부위": concernLine,
+      "02 최근 6개월 시술": treatmentsLine,
+      "03 복용 중인 약": medicationsLine,
+      "04 알레르기/특이사항": allergiesLine,
+      "원문(참고)": raw
+    };
+  }
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    hideError();
+
+    var name = $("#name").value.trim();
+    if (!name) {
+      showError("required");
+      $("#name").focus();
+      return;
+    }
+
+    var fields = buildFields();
+    var t = I18N[currentLang];
+    submitBtn.disabled = true;
+    submitBtn.textContent = t.submitting;
+
+    var ctrl = ("AbortController" in window) ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 60000) : null;
+
+    /* Google Forms formResponse — 연결된 구글 시트에 실제 행이 추가됨 (no-cors) */
+    var gParams = new URLSearchParams();
+    Object.keys(FORM_ENTRY).forEach(function (k) {
+      gParams.append(FORM_ENTRY[k], fields[k] || "");
+    });
+    gParams.append("fvv", "1");
+    gParams.append("pageHistory", "0");
+    gParams.append("submit", "Submit");
+
+    fetch(FORM_ACTION, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+      body: gParams.toString(),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function () {
+      if (timer) clearTimeout(timer);
+      showSuccess(fields);
+    }).catch(function () {
+      if (timer) clearTimeout(timer);
+      submitBtn.disabled = false;
+      submitBtn.textContent = t.submit;
+      showError("send");
+    });
+  });
+
+  function showSuccess(fields) {
+    renderStaffSummary(fields);
+    $("#formView").style.display = "none";
+    $("#successView").classList.add("show");
+    window.scrollTo(0, 0);
+  }
+
+  function renderStaffSummary(f) {
+    var dl = $("#staffList");
+    while (dl.firstChild) dl.removeChild(dl.firstChild);
+    if (!f) return;
+    var keys = ["접수일시", "선택언어", "이름", "생년월일", "연락처", "왓츠앱", "방문경로", "01 고민 부위", "02 최근 6개월 시술", "03 복용 중인 약", "04 알레르기/특이사항"];
+    keys.forEach(function (k) {
+      var dt = document.createElement("dt"); dt.textContent = k;
+      var dd = document.createElement("dd"); dd.textContent = f[k] || "-";
+      dl.appendChild(dt); dl.appendChild(dd);
+    });
+  }
+
+  $("#againBtn").addEventListener("click", function () {
+    form.reset();
+    syncOpts();
+    hideError();
+    submitBtn.disabled = false;
+    submitBtn.textContent = I18N[currentLang].submit;
+    $("#staffSummary").open = false;
+    $("#successView").classList.remove("show");
+    $("#formView").style.display = "";
+    window.scrollTo(0, 0);
+  });
+
+  /* ── boot ───────────────────────────────────────────────────────────── */
+  (function init() {
+    var q = new URLSearchParams(location.search).get("lang");
+    var start = "en";
+    if (q && I18N[q]) start = q;
+    setLang(start);
+    syncOpts();
+  })();
+})();
+</script>
+</body>
+</html>
