@@ -272,6 +272,14 @@
           <textarea id="concernsOther" name="concernsOther" rows="3" data-i18n-placeholder="phConcernsOther" placeholder="Tell us about any other concerns"></textarea>
         </section>
 
+        <section class="sec" aria-labelledby="secPast">
+          <div class="sec-head">
+            <h2 id="secPast" data-i18n="secPast">Treatments you've had before</h2>
+            <label class="none-label"><input type="checkbox" id="pastNone" name="pastNone"><span data-i18n="none">None</span></label>
+          </div>
+          <textarea id="past" name="past" rows="3" data-i18n-placeholder="phPast" placeholder="e.g. Botox, filler, laser, lifting (any time before)"></textarea>
+        </section>
+
         <section class="sec" aria-labelledby="sec02">
           <div class="sec-head">
             <span class="num">02</span>
@@ -337,6 +345,7 @@
     "왓츠앱": "entry.1970858960",
     "방문경로": "entry.1556633107",
     "01 고민 부위": "entry.1708122133",
+    "받아본 시술": "entry.1162801162",
     "02 최근 6개월 시술": "entry.787880938",
     "03 복용 중인 약": "entry.600422193",
     "04 알레르기/특이사항": "entry.1466462869"
@@ -385,6 +394,7 @@
       c_lifting: "Lifting / Elasticity", c_pores: "Pores / Skin texture", c_pigment: "Pigmentation / Melasma",
       c_acne: "Acne / Scars", c_wrinkles: "Wrinkles / Fine lines", c_redness: "Redness", c_brightening: "Brightening / Tone",
       phConcernsOther: "Tell us about any other concerns",
+      secPast: "Treatments you've had before", phPast: "e.g. Botox, filler, laser, lifting (any time before)",
       sec02: "Treatment in the past 6 months", phTreatments: "e.g. Botox, filler, laser, lifting",
       sec03: "Current medications", phMedications: "e.g. oral medication, supplements",
       sec04: "Allergies or other concerns", phAllergies: "e.g. allergies, pregnancy, medical conditions",
@@ -414,6 +424,7 @@
       c_lifting: "리프팅/탄력", c_pores: "모공/피부결", c_pigment: "색소/기미",
       c_acne: "여드름/흉터", c_wrinkles: "주름/잔주름", c_redness: "홍조", c_brightening: "미백/톤개선",
       phConcernsOther: "그 밖에 고민이 있다면 적어 주세요",
+      secPast: "받아본 시술", phPast: "예) 보톡스, 필러, 레이저, 리프팅 (시기 상관없이)",
       sec02: "최근 6개월 내 시술 이력", phTreatments: "예) 보톡스, 필러, 레이저, 리프팅",
       sec03: "현재 복용 중인 약", phMedications: "예) 복용 중인 약, 영양제",
       sec04: "알레르기 및 기타 특이사항", phAllergies: "예) 알레르기, 임신, 질환",
@@ -443,6 +454,7 @@
       c_lifting: "リフトアップ・ハリ", c_pores: "毛穴・肌質", c_pigment: "シミ・そばかす",
       c_acne: "ニキビ・ニキビ跡", c_wrinkles: "しわ・小じわ", c_redness: "赤み", c_brightening: "美白・トーンアップ",
       phConcernsOther: "その他のお悩みをご記入ください",
+      secPast: "これまでの施術歴", phPast: "例）ボトックス、ヒアルロン酸、レーザー、リフトアップ（時期は問いません）",
       sec02: "過去6ヶ月の施術歴", phTreatments: "例）ボトックス、ヒアルロン酸、レーザー、リフトアップ",
       sec03: "現在服用中の薬", phMedications: "例）内服薬、サプリメント",
       sec04: "アレルギー・その他特記事項", phAllergies: "例）アレルギー、妊娠、既往歴",
@@ -473,6 +485,7 @@
       c_lifting: "提拉紧致·弹性", c_pores: "毛孔·肤质", c_pigment: "色斑·黄褐斑",
       c_acne: "痘痘·痘疤", c_wrinkles: "皱纹·细纹", c_redness: "泛红", c_brightening: "美白·提亮",
       phConcernsOther: "请写下其他困扰",
+      secPast: "曾做过的医美项目", phPast: "例）肉毒素、填充、激光、提拉（不限时间）",
       sec02: "最近6个月的施术经历", phTreatments: "例）肉毒素、填充、激光、提拉",
       sec03: "正在服用的药物", phMedications: "例）口服药、保健品",
       sec04: "过敏及特殊事项", phAllergies: "例）过敏、怀孕、疾病",
@@ -503,6 +516,7 @@
       c_lifting: "拉提緊緻·彈性", c_pores: "毛孔·膚質", c_pigment: "色斑·肝斑",
       c_acne: "痘痘·痘疤", c_wrinkles: "皺紋·細紋", c_redness: "泛紅", c_brightening: "美白·提亮",
       phConcernsOther: "請寫下其他困擾",
+      secPast: "曾做過的醫美項目", phPast: "例）肉毒桿菌、填充、雷射、拉提（不限時間）",
       sec02: "最近6個月的療程經歷", phTreatments: "例）肉毒桿菌、填充、雷射、拉提",
       sec03: "正在服用的藥物", phMedications: "例）口服藥、保健品",
       sec04: "過敏及特殊事項", phAllergies: "例）過敏、懷孕、疾病",
@@ -596,7 +610,7 @@
     $("#sourceOtherWrap").hidden = !otherOn;
     if (!otherOn) $("#sourceOther").value = "";
     // None checkboxes
-    [["treatmentsNone", "treatments"], ["medicationsNone", "medications"], ["allergiesNone", "allergies"]].forEach(function (pair) {
+    [["pastNone", "past"], ["treatmentsNone", "treatments"], ["medicationsNone", "medications"], ["allergiesNone", "allergies"]].forEach(function (pair) {
       var none = $("#" + pair[0]), ta = $("#" + pair[1]);
       if (none.checked) ta.value = "";
       ta.disabled = none.checked;
@@ -605,6 +619,7 @@
 
   $$('input[name="source"]').forEach(function (cb) { cb.addEventListener("change", syncOpts); });
   $$('input[name="concern"]').forEach(function (cb) { cb.addEventListener("change", syncOpts); });
+  $("#pastNone").addEventListener("change", syncOpts);
   $("#treatmentsNone").addEventListener("change", syncOpts);
   $("#medicationsNone").addEventListener("change", syncOpts);
   $("#allergiesNone").addEventListener("change", syncOpts);
@@ -651,6 +666,7 @@
       return s || "-";
     };
     var treatmentsLine = txt("treatments", "treatmentsNone");
+    var pastLine = txt("past", "pastNone");
     var medicationsLine = txt("medications", "medicationsNone");
     var allergiesLine = txt("allergies", "allergiesNone");
 
@@ -663,6 +679,7 @@
     if (concernOther) cOrig.push(concernOther);
     var raw = "방문경로: " + srcOrig +
       " | 01 고민 부위: " + (cOrig.join(", ") || "-") +
+      " | 받아본 시술: " + ($("#pastNone").checked ? t.none : (val("past") || "-")) +
       " | 02 최근 6개월 시술: " + ($("#treatmentsNone").checked ? t.none : (val("treatments") || "-")) +
       " | 03 복용 중인 약: " + ($("#medicationsNone").checked ? t.none : (val("medications") || "-")) +
       " | 04 알레르기/특이사항: " + ($("#allergiesNone").checked ? t.none : (val("allergies") || "-"));
@@ -679,6 +696,7 @@
       "왓츠앱": val("whatsapp") || "-",
       "방문경로": sourceLine,
       "01 고민 부위": concernLine,
+      "받아본 시술": pastLine,
       "02 최근 6개월 시술": treatmentsLine,
       "03 복용 중인 약": medicationsLine,
       "04 알레르기/특이사항": allergiesLine,
@@ -742,7 +760,7 @@
     var dl = $("#staffList");
     while (dl.firstChild) dl.removeChild(dl.firstChild);
     if (!f) return;
-    var keys = ["접수일시", "선택언어", "이름", "생년월일", "연락처", "왓츠앱", "방문경로", "01 고민 부위", "02 최근 6개월 시술", "03 복용 중인 약", "04 알레르기/특이사항"];
+    var keys = ["접수일시", "선택언어", "이름", "생년월일", "연락처", "왓츠앱", "방문경로", "01 고민 부위", "받아본 시술", "02 최근 6개월 시술", "03 복용 중인 약", "04 알레르기/특이사항"];
     keys.forEach(function (k) {
       var dt = document.createElement("dt"); dt.textContent = k;
       var dd = document.createElement("dd"); dd.textContent = f[k] || "-";
