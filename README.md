@@ -5,3 +5,4 @@ QR 코드를 찍으면 이 페이지가 열리고, 계좌번호 복사 또는 �
 
 - 계좌: 하나은행 109-910502-68607 (예금주 박시진)
 - 배포: https://layerclinic.github.io/
+- 로고: `assets/logo.png` (공식 로고, 투명 PNG) — 문진표 페이지(`intake/`)도 같은 파일을 `../assets/logo.png`로 사용합니다.
