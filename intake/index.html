@@ -273,46 +273,52 @@
           <textarea id="concernsOther" name="concernsOther" rows="3" data-i18n-placeholder="phConcernsOther" placeholder="Tell us about any other concerns"></textarea>
         </section>
 
-        <section class="sec" aria-labelledby="secPast">
-          <div class="sec-head no-num">
-            <h2 id="secPast" data-i18n="secPast">Treatments you've had before</h2>
+        <section class="sec" aria-labelledby="sec02">
+          <div class="sec-head">
+            <span class="num">02</span>
+            <h2 id="sec02" data-i18n="secPast">Treatments you've had before</h2>
             <label class="none-label"><input type="checkbox" id="pastNone" name="pastNone"><span data-i18n="none">None</span></label>
           </div>
           <textarea id="past" name="past" rows="3" data-i18n-placeholder="phPast" placeholder="e.g. Botox, filler, laser, lifting (any time before)"></textarea>
         </section>
 
-        <section class="sec" aria-labelledby="sec02">
+        <section class="sec" aria-labelledby="sec03">
           <div class="sec-head">
-            <span class="num">02</span>
-            <h2 id="sec02" data-i18n="sec02">Treatment in the past 6 months</h2>
+            <span class="num">03</span>
+            <h2 id="sec03" data-i18n="sec02">Treatment in the past 6 months</h2>
             <label class="none-label"><input type="checkbox" id="treatmentsNone" name="treatmentsNone"><span data-i18n="none">None</span></label>
           </div>
           <textarea id="treatments" name="treatments" rows="3" data-i18n-placeholder="phTreatments" placeholder="e.g. Botox, filler, laser, lifting"></textarea>
         </section>
 
-        <section class="sec" aria-labelledby="sec03">
+        <section class="sec" aria-labelledby="sec04">
           <div class="sec-head">
-            <span class="num">03</span>
-            <h2 id="sec03" data-i18n="sec03">Current medications</h2>
+            <span class="num">04</span>
+            <h2 id="sec04" data-i18n="sec03">Current medications</h2>
             <label class="none-label"><input type="checkbox" id="medicationsNone" name="medicationsNone"><span data-i18n="none">None</span></label>
           </div>
           <textarea id="medications" name="medications" rows="3" data-i18n-placeholder="phMedications" placeholder="e.g. oral medication, supplements"></textarea>
         </section>
 
-        <section class="sec" aria-labelledby="sec04">
+        <section class="sec" aria-labelledby="sec05">
           <div class="sec-head">
-            <span class="num">04</span>
-            <h2 id="sec04" data-i18n="sec04">Allergies or other concerns</h2>
+            <span class="num">05</span>
+            <h2 id="sec05" data-i18n="sec04">Allergies or other concerns</h2>
             <label class="none-label"><input type="checkbox" id="allergiesNone" name="allergiesNone"><span data-i18n="none">None</span></label>
           </div>
           <textarea id="allergies" name="allergies" rows="3" data-i18n-placeholder="phAllergies" placeholder="e.g. allergies, pregnancy, medical conditions"></textarea>
         </section>
 
-        <section class="sec" aria-labelledby="secBody">
-          <div class="sec-head no-num">
-            <h2 id="secBody" data-i18n="secBody">Are you also interested in neck or body treatments?</h2>
+        <section class="sec" aria-labelledby="sec06">
+          <div class="sec-head">
+            <span class="num">06</span>
+            <h2 id="sec06" data-i18n="secBody">Are you also interested in neck or body treatments?</h2>
           </div>
-          <textarea id="bodyInterest" name="bodyInterest" rows="2" data-i18n-placeholder="phBodyInterest" placeholder="Let us know what you're interested in (leave blank if none)"></textarea>
+          <div class="grid2" role="group" aria-labelledby="sec06" id="bodyOpts">
+            <label class="opt"><input type="checkbox" name="bodyInterest" value="neck"><span data-i18n="b_neck">Neck</span></label>
+            <label class="opt"><input type="checkbox" name="bodyInterest" value="body"><span data-i18n="b_body">Body</span></label>
+            <label class="opt" style="grid-column:1 / -1"><input type="checkbox" name="bodyInterest" value="none"><span data-i18n="b_none">Not interested</span></label>
+          </div>
         </section>
 
         <div class="form-error" id="formError" role="alert" aria-live="assertive"></div>
@@ -353,11 +359,11 @@
     "왓츠앱": "entry.1970858960",
     "방문경로": "entry.1556633107",
     "01 고민 부위": "entry.1708122133",
-    "받아본 시술": "entry.1162801162",
-    "02 최근 6개월 시술": "entry.787880938",
-    "03 복용 중인 약": "entry.600422193",
-    "04 알레르기/특이사항": "entry.1466462869",
-    "목/바디 관심": "entry.857764731"
+    "02 받아본 시술": "entry.1162801162",
+    "03 최근 6개월 시술": "entry.787880938",
+    "04 복용 중인 약": "entry.600422193",
+    "05 알레르기/특이사항": "entry.1466462869",
+    "06 목/바디 관심": "entry.857764731"
   };
 
   /* ── (b) Formsubmit AJAX endpoint → layerclinickorea@gmail.com 메일 ─────── */
@@ -407,7 +413,8 @@
       sec02: "Treatment in the past 6 months", phTreatments: "e.g. Botox, filler, laser, lifting",
       sec03: "Current medications", phMedications: "e.g. oral medication, supplements",
       sec04: "Allergies or other concerns", phAllergies: "e.g. allergies, pregnancy, medical conditions",
-      secBody: "Are you also interested in neck or body treatments?", phBodyInterest: "Let us know what you're interested in (leave blank if none)",
+      secBody: "Are you also interested in neck or body treatments?",
+      b_neck: "Neck", b_body: "Body", b_none: "Not interested",
       none: "None",
       privacy: "Your information is used only for your clinic visit.",
       submit: "Submit", submitting: "Submitting…",
@@ -438,7 +445,8 @@
       sec02: "최근 6개월 내 시술 이력", phTreatments: "예) 보톡스, 필러, 레이저, 리프팅",
       sec03: "현재 복용 중인 약", phMedications: "예) 복용 중인 약, 영양제",
       sec04: "알레르기 및 기타 특이사항", phAllergies: "예) 알레르기, 임신, 질환",
-      secBody: "목이나 바디도 관심이 있으신가요?", phBodyInterest: "관심 있다면 적어 주세요 (없으면 비워 두세요)",
+      secBody: "목이나 바디도 관심이 있으신가요?",
+      b_neck: "목", b_body: "바디", b_none: "관심없음",
       none: "없음",
       privacy: "입력하신 정보는 진료 목적으로만 사용됩니다.",
       submit: "제출하기", submitting: "제출 중…",
@@ -469,7 +477,8 @@
       sec02: "過去6ヶ月の施術歴", phTreatments: "例）ボトックス、ヒアルロン酸、レーザー、リフトアップ",
       sec03: "現在服用中の薬", phMedications: "例）内服薬、サプリメント",
       sec04: "アレルギー・その他特記事項", phAllergies: "例）アレルギー、妊娠、既往歴",
-      secBody: "首やボディの施術にもご興味はありますか？", phBodyInterest: "ご興味があればご記入ください（なければ空欄で構いません）",
+      secBody: "首やボディの施術にもご興味はありますか？",
+      b_neck: "首", b_body: "ボディ", b_none: "興味なし",
       none: "なし",
       privacy: "ご入力いただいた情報は診療の目的にのみ使用いたします。",
       submit: "送信する", submitting: "送信中…",
@@ -501,7 +510,8 @@
       sec02: "最近6个月的施术经历", phTreatments: "例）肉毒素、填充、激光、提拉",
       sec03: "正在服用的药物", phMedications: "例）口服药、保健品",
       sec04: "过敏及特殊事项", phAllergies: "例）过敏、怀孕、疾病",
-      secBody: "您对颈部或身体项目也有兴趣吗？", phBodyInterest: "如有兴趣请填写（没有可留空）",
+      secBody: "您对颈部或身体项目也有兴趣吗？",
+      b_neck: "颈部", b_body: "身体", b_none: "不感兴趣",
       none: "无",
       privacy: "您填写的信息仅用于诊疗。",
       submit: "提交", submitting: "提交中…",
@@ -533,7 +543,8 @@
       sec02: "最近6個月的療程經歷", phTreatments: "例）肉毒桿菌、填充、雷射、拉提",
       sec03: "正在服用的藥物", phMedications: "例）口服藥、保健品",
       sec04: "過敏及特殊事項", phAllergies: "例）過敏、懷孕、疾病",
-      secBody: "您對頸部或身體項目也有興趣嗎？", phBodyInterest: "如有興趣請填寫（沒有可留空）",
+      secBody: "您對頸部或身體項目也有興趣嗎？",
+      b_neck: "頸部", b_body: "身體", b_none: "不感興趣",
       none: "無",
       privacy: "您填寫的資訊僅用於診療。",
       submit: "提交", submitting: "提交中…",
@@ -638,6 +649,19 @@
   $("#medicationsNone").addEventListener("change", syncOpts);
   $("#allergiesNone").addEventListener("change", syncOpts);
 
+  /* 06 목/바디 — 목·바디 복수 선택 가능, 관심없음과는 서로 배타 */
+  var bodyCbs = $$('input[name="bodyInterest"]');
+  bodyCbs.forEach(function (cb) {
+    cb.addEventListener("change", function () {
+      if (cb.checked) {
+        bodyCbs.forEach(function (o) {
+          if (o !== cb && (cb.value === "none" || o.value === "none")) o.checked = false;
+        });
+      }
+      syncOpts();
+    });
+  });
+
   $$(".lang-btn").forEach(function (b) {
     b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); });
   });
@@ -683,7 +707,17 @@
     var pastLine = txt("past", "pastNone");
     var medicationsLine = txt("medications", "medicationsNone");
     var allergiesLine = txt("allergies", "allergiesNone");
-    var bodyLine = val("bodyInterest") || "-";
+
+    /* 06 목/바디 관심 — UI 언어와 무관하게 항상 한국어 값으로 전송 */
+    var bodyNone = $('input[name="bodyInterest"][value="none"]').checked;
+    var bodyKo = [], bodyOrig = [];
+    [["neck", "목", "b_neck"], ["body", "바디", "b_body"]].forEach(function (x) {
+      if (!bodyNone && $('input[name="bodyInterest"][value="' + x[0] + '"]').checked) {
+        bodyKo.push(x[1]); bodyOrig.push(t[x[2]]);
+      }
+    });
+    var bodyLine = bodyNone ? "관심없음" : (bodyKo.join(", ") || "-");
+    var bodyRaw = bodyNone ? t.b_none : (bodyOrig.join(", ") || "-");
 
     /* 참고용 원문 — 환자가 선택한 언어 그대로 */
     var srcOrig = srcKeys.map(function (k) {
@@ -694,11 +728,11 @@
     if (concernOther) cOrig.push(concernOther);
     var raw = "방문경로: " + srcOrig +
       " | 01 고민 부위: " + (cOrig.join(", ") || "-") +
-      " | 받아본 시술: " + ($("#pastNone").checked ? t.none : (val("past") || "-")) +
-      " | 02 최근 6개월 시술: " + ($("#treatmentsNone").checked ? t.none : (val("treatments") || "-")) +
-      " | 03 복용 중인 약: " + ($("#medicationsNone").checked ? t.none : (val("medications") || "-")) +
-      " | 04 알레르기/특이사항: " + ($("#allergiesNone").checked ? t.none : (val("allergies") || "-")) +
-      " | 목/바디 관심: " + (val("bodyInterest") || "-");
+      " | 02 받아본 시술: " + ($("#pastNone").checked ? t.none : (val("past") || "-")) +
+      " | 03 최근 6개월 시술: " + ($("#treatmentsNone").checked ? t.none : (val("treatments") || "-")) +
+      " | 04 복용 중인 약: " + ($("#medicationsNone").checked ? t.none : (val("medications") || "-")) +
+      " | 05 알레르기/특이사항: " + ($("#allergiesNone").checked ? t.none : (val("allergies") || "-")) +
+      " | 06 목/바디 관심: " + bodyRaw;
 
     return {
       "_subject": "[레이어의원 문진표] 새 환자 접수",
@@ -712,11 +746,11 @@
       "왓츠앱": val("whatsapp") || "-",
       "방문경로": sourceLine,
       "01 고민 부위": concernLine,
-      "받아본 시술": pastLine,
-      "02 최근 6개월 시술": treatmentsLine,
-      "03 복용 중인 약": medicationsLine,
-      "04 알레르기/특이사항": allergiesLine,
-      "목/바디 관심": bodyLine,
+      "02 받아본 시술": pastLine,
+      "03 최근 6개월 시술": treatmentsLine,
+      "04 복용 중인 약": medicationsLine,
+      "05 알레르기/특이사항": allergiesLine,
+      "06 목/바디 관심": bodyLine,
       "원문(참고)": raw
     };
   }
@@ -777,7 +811,7 @@
     var dl = $("#staffList");
     while (dl.firstChild) dl.removeChild(dl.firstChild);
     if (!f) return;
-    var keys = ["접수일시", "선택언어", "이름", "생년월일", "연락처", "왓츠앱", "방문경로", "01 고민 부위", "받아본 시술", "02 최근 6개월 시술", "03 복용 중인 약", "04 알레르기/특이사항", "목/바디 관심"];
+    var keys = ["접수일시", "선택언어", "이름", "생년월일", "연락처", "왓츠앱", "방문경로", "01 고민 부위", "02 받아본 시술", "03 최근 6개월 시술", "04 복용 중인 약", "05 알레르기/특이사항", "06 목/바디 관심"];
     keys.forEach(function (k) {
       var dt = document.createElement("dt"); dt.textContent = k;
       var dd = document.createElement("dd"); dd.textContent = f[k] || "-";
