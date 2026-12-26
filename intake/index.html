@@ -334,18 +334,36 @@
         <section class="sec" aria-labelledby="sec05">
           <div class="sec-head">
             <span class="num">05</span>
-            <h2 id="sec05" data-i18n="sec04">Allergies or other concerns</h2>
-            <label class="none-label"><input type="checkbox" id="allergiesNone" name="allergiesNone"><span data-i18n="none">None</span></label>
+            <h2 id="sec05" data-i18n="secPrec">Precautions for treatment &amp; care</h2>
           </div>
-          <textarea id="allergies" name="allergies" rows="3" data-i18n-placeholder="phAllergies" placeholder="e.g. allergies, pregnancy, medical conditions"></textarea>
+          <div class="grid2" role="group" aria-labelledby="sec05" id="precautionOpts">
+            <label class="opt"><input type="checkbox" name="precaution" value="jaw"><span data-i18n="p_jaw">Jaw or facial contouring surgery</span></label>
+            <label class="opt"><input type="checkbox" name="precaution" value="tattoo"><span data-i18n="p_tattoo">Tattoos / semi-permanent makeup</span></label>
+            <label class="opt"><input type="checkbox" name="precaution" value="dental"><span data-i18n="p_dental">Dental implants, braces, or retainers</span></label>
+            <label class="opt"><input type="checkbox" name="precaution" value="device"><span data-i18n="p_device">Pacemaker / defibrillator</span></label>
+            <label class="opt"><input type="checkbox" name="precaution" value="none"><span data-i18n="none">None</span></label>
+            <label class="opt"><input type="checkbox" name="precaution" value="other"><span data-i18n="src_other">Other</span></label>
+          </div>
+          <div class="other-wrap" id="precautionsOtherWrap" hidden>
+            <input id="precautionsOther" name="precautionsOther" type="text" data-i18n-placeholder="phPrecOther" placeholder="Please specify" aria-label="Other precautions">
+          </div>
         </section>
 
         <section class="sec" aria-labelledby="sec06">
           <div class="sec-head">
             <span class="num">06</span>
-            <h2 id="sec06" data-i18n="secBody">Are you also interested in neck or body treatments?</h2>
+            <h2 id="sec06" data-i18n="sec04">Allergies or other concerns</h2>
+            <label class="none-label"><input type="checkbox" id="allergiesNone" name="allergiesNone"><span data-i18n="none">None</span></label>
           </div>
-          <div class="grid2" role="group" aria-labelledby="sec06" id="bodyOpts">
+          <textarea id="allergies" name="allergies" rows="3" data-i18n-placeholder="phAllergies" placeholder="e.g. allergies, pregnancy, medical conditions"></textarea>
+        </section>
+
+        <section class="sec" aria-labelledby="sec07">
+          <div class="sec-head">
+            <span class="num">07</span>
+            <h2 id="sec07" data-i18n="secBody">Are you also interested in neck or body treatments?</h2>
+          </div>
+          <div class="grid2" role="group" aria-labelledby="sec07" id="bodyOpts">
             <label class="opt"><input type="checkbox" name="bodyInterest" value="neck"><span data-i18n="b_neck">Neck</span></label>
             <label class="opt"><input type="checkbox" name="bodyInterest" value="body"><span data-i18n="b_body">Body</span></label>
             <label class="opt" style="grid-column:1 / -1"><input type="checkbox" name="bodyInterest" value="none"><span data-i18n="b_none">Not interested</span></label>
@@ -393,8 +411,9 @@
     "02 받아본 시술": "entry.1162801162",
     "03 최근 6개월 시술": "entry.787880938",
     "04 복용 중인 약": "entry.600422193",
-    "05 알레르기/특이사항": "entry.1466462869",
-    "06 목/바디 관심": "entry.857764731"
+    "05 시술 관리 시 조심해야 할 부분": "entry.830792571",
+    "06 알레르기/특이사항": "entry.1466462869",
+    "07 목/바디 관심": "entry.857764731"
   };
 
   /* ── (b) Formsubmit AJAX endpoint → layerclinickorea@gmail.com 메일 ─────── */
@@ -419,6 +438,12 @@
       wrinkles: "주름/잔주름",
       redness: "홍조",
       brightening: "미백/톤개선"
+    },
+    precaution: {
+      jaw: "양악·윤곽",
+      tattoo: "문신·반영구",
+      dental: "임플란트·치아교정·유지장치",
+      device: "심박조율기·제세동기"
     }
   };
 
@@ -445,6 +470,10 @@
       sec02: "Treatment in the past 6 months", phTreatments: "e.g. Botox, filler, laser, lifting",
       sec03: "Current medications", phMedications: "e.g. oral medication, supplements",
       sec04: "Allergies or other concerns", phAllergies: "e.g. allergies, pregnancy, medical conditions",
+      secPrec: "Precautions for treatment & care",
+      p_jaw: "Jaw or facial contouring surgery", p_tattoo: "Tattoos / semi-permanent makeup",
+      p_dental: "Dental implants, braces, or retainers", p_device: "Pacemaker / defibrillator",
+      phPrecOther: "Please specify",
       secBody: "Are you also interested in neck or body treatments?",
       b_neck: "Neck", b_body: "Body", b_none: "Not interested",
       none: "None",
@@ -478,6 +507,10 @@
       sec02: "최근 6개월 내 시술 이력", phTreatments: "예) 보톡스, 필러, 레이저, 리프팅",
       sec03: "현재 복용 중인 약", phMedications: "예) 복용 중인 약, 영양제",
       sec04: "알레르기 및 기타 특이사항", phAllergies: "예) 알레르기, 임신, 질환",
+      secPrec: "시술 관리 시 조심해야 할 부분",
+      p_jaw: "양악·윤곽", p_tattoo: "문신·반영구",
+      p_dental: "임플란트·치아교정·유지장치", p_device: "심박조율기·제세동기",
+      phPrecOther: "내용을 입력해 주세요",
       secBody: "목이나 바디도 관심이 있으신가요?",
       b_neck: "목", b_body: "바디", b_none: "관심없음",
       none: "없음",
@@ -511,6 +544,10 @@
       sec02: "過去6ヶ月の施術歴", phTreatments: "例）ボトックス、ヒアルロン酸、レーザー、リフトアップ",
       sec03: "現在服用中の薬", phMedications: "例）内服薬、サプリメント",
       sec04: "アレルギー・その他特記事項", phAllergies: "例）アレルギー、妊娠、既往歴",
+      secPrec: "施術・ケア時に注意が必要な項目",
+      p_jaw: "両顎・輪郭手術", p_tattoo: "タトゥー・アートメイク",
+      p_dental: "インプラント・歯列矯正・リテーナー", p_device: "ペースメーカー・除細動器",
+      phPrecOther: "内容をご記入ください",
       secBody: "首やボディの施術にもご興味はありますか？",
       b_neck: "首", b_body: "ボディ", b_none: "興味なし",
       none: "なし",
@@ -545,6 +582,10 @@
       sec02: "最近6个月的施术经历", phTreatments: "例）肉毒素、填充、激光、提拉",
       sec03: "正在服用的药物", phMedications: "例）口服药、保健品",
       sec04: "过敏及特殊事项", phAllergies: "例）过敏、怀孕、疾病",
+      secPrec: "治疗及护理时需注意的项目",
+      p_jaw: "双颚/轮廓整形", p_tattoo: "纹身/半永久",
+      p_dental: "种植牙/牙齿矫正/保持器", p_device: "心脏起搏器/除颤器",
+      phPrecOther: "请注明",
       secBody: "您对颈部或身体项目也有兴趣吗？",
       b_neck: "颈部", b_body: "身体", b_none: "不感兴趣",
       none: "无",
@@ -579,6 +620,10 @@
       sec02: "最近6個月的療程經歷", phTreatments: "例）肉毒桿菌、填充、雷射、拉提",
       sec03: "正在服用的藥物", phMedications: "例）口服藥、保健品",
       sec04: "過敏及特殊事項", phAllergies: "例）過敏、懷孕、疾病",
+      secPrec: "治療及護理時需注意的項目",
+      p_jaw: "雙顎/輪廓整形", p_tattoo: "紋身/半永久",
+      p_dental: "植牙/牙齒矯正/維持器", p_device: "心臟節律器/去顫器",
+      phPrecOther: "請註明",
       secBody: "您對頸部或身體項目也有興趣嗎？",
       b_neck: "頸部", b_body: "身體", b_none: "不感興趣",
       none: "無",
@@ -635,6 +680,7 @@
     langs.setAttribute("aria-label", lang === "ko" ? "언어" : lang === "ja" ? "言語" : lang.indexOf("zh") === 0 ? "语言" : "Language");
     var other = $("#sourceOther");
     other.setAttribute("aria-label", t.phSourceOther);
+    $("#precautionsOther").setAttribute("aria-label", t.phPrecOther);
     if (!ccTouched) setCC(CC_DEFAULT[lang] || "+1");
     $("#phoneCC").setAttribute("aria-label", t.ccLabel);
     $("#phoneCCCustom").setAttribute("aria-label", t.ccLabel);
@@ -687,6 +733,10 @@
     var otherOn = $('input[name="source"][value="other"]').checked;
     $("#sourceOtherWrap").hidden = !otherOn;
     if (!otherOn) $("#sourceOther").value = "";
+    // 05 사전 주의사항 "Other" reveal
+    var precOtherOn = $('input[name="precaution"][value="other"]').checked;
+    $("#precautionsOtherWrap").hidden = !precOtherOn;
+    if (!precOtherOn) $("#precautionsOther").value = "";
     // None checkboxes
     [["pastNone", "past"], ["treatmentsNone", "treatments"], ["medicationsNone", "medications"], ["allergiesNone", "allergies"]].forEach(function (pair) {
       var none = $("#" + pair[0]), ta = $("#" + pair[1]);
@@ -703,7 +753,20 @@
   $("#allergiesNone").addEventListener("change", syncOpts);
   $("#phoneCC").addEventListener("change", function () { ccTouched = true; syncCC(); });
 
-  /* 06 목/바디 — 목·바디 복수 선택 가능, 관심없음과는 서로 배타 */
+  /* 05 시술 관리 시 조심해야 할 부분 — 복수 선택 가능, 없음은 다른 항목과 서로 배타 */
+  var precCbs = $$('input[name="precaution"]');
+  precCbs.forEach(function (cb) {
+    cb.addEventListener("change", function () {
+      if (cb.checked) {
+        precCbs.forEach(function (o) {
+          if (o !== cb && (cb.value === "none" || o.value === "none")) o.checked = false;
+        });
+      }
+      syncOpts();
+    });
+  });
+
+  /* 07 목/바디 — 목·바디 복수 선택 가능, 관심없음과는 서로 배타 */
   var bodyCbs = $$('input[name="bodyInterest"]');
   bodyCbs.forEach(function (cb) {
     cb.addEventListener("change", function () {
@@ -762,6 +825,23 @@
     var medicationsLine = txt("medications", "medicationsNone");
     var allergiesLine = txt("allergies", "allergiesNone");
 
+    /* 05 시술 관리 시 조심해야 할 부분 — UI 언어와 무관하게 항상 한국어 값으로 전송 */
+    var pKeys = checked('input[name="precaution"]');
+    var precNone = pKeys.indexOf("none") >= 0;
+    var precOther = $('input[name="precaution"][value="other"]').checked ? val("precautionsOther") : "";
+    var precKo = [], precOrig = [];
+    if (precNone) {
+      precKo.push("없음"); precOrig.push(t.none);
+    } else {
+      pKeys.filter(function (k) { return k !== "other" && k !== "none"; }).forEach(function (k) {
+        precKo.push(KO.precaution[k]); precOrig.push(t["p_" + k]);
+      });
+      if (precOther) { precKo.push("기타: " + precOther); precOrig.push(t.src_other + ": " + precOther); }
+      else if (pKeys.indexOf("other") >= 0) { precKo.push("기타"); precOrig.push(t.src_other); }
+    }
+    var precautionLine = precKo.join(", ") || "-";
+    var precautionRaw = precOrig.join(", ") || "-";
+
     /* 연락처 — 국가코드 + 번호 (이미 +로 시작하면 그대로) */
     var ccSel = $("#phoneCC").value;
     var cc = ccSel === "other" ? val("phoneCCCustom") : ccSel;
@@ -769,7 +849,7 @@
     var phoneLine = "-";
     if (phoneRaw) phoneLine = (phoneRaw.charAt(0) === "+" || !cc) ? phoneRaw : cc + " " + phoneRaw;
 
-    /* 06 목/바디 관심 — UI 언어와 무관하게 항상 한국어 값으로 전송 */
+    /* 07 목/바디 관심 — UI 언어와 무관하게 항상 한국어 값으로 전송 */
     var bodyNone = $('input[name="bodyInterest"][value="none"]').checked;
     var bodyKo = [], bodyOrig = [];
     [["neck", "목", "b_neck"], ["body", "바디", "b_body"]].forEach(function (x) {
@@ -792,8 +872,9 @@
       " | 02 받아본 시술: " + ($("#pastNone").checked ? t.none : (val("past") || "-")) +
       " | 03 최근 6개월 시술: " + ($("#treatmentsNone").checked ? t.none : (val("treatments") || "-")) +
       " | 04 복용 중인 약: " + ($("#medicationsNone").checked ? t.none : (val("medications") || "-")) +
-      " | 05 알레르기/특이사항: " + ($("#allergiesNone").checked ? t.none : (val("allergies") || "-")) +
-      " | 06 목/바디 관심: " + bodyRaw;
+      " | 05 시술 관리 시 조심해야 할 부분: " + precautionRaw +
+      " | 06 알레르기/특이사항: " + ($("#allergiesNone").checked ? t.none : (val("allergies") || "-")) +
+      " | 07 목/바디 관심: " + bodyRaw;
 
     return {
       "_subject": "[레이어의원 문진표] 새 환자 접수",
@@ -810,8 +891,9 @@
       "02 받아본 시술": pastLine,
       "03 최근 6개월 시술": treatmentsLine,
       "04 복용 중인 약": medicationsLine,
-      "05 알레르기/특이사항": allergiesLine,
-      "06 목/바디 관심": bodyLine,
+      "05 시술 관리 시 조심해야 할 부분": precautionLine,
+      "06 알레르기/특이사항": allergiesLine,
+      "07 목/바디 관심": bodyLine,
       "원문(참고)": raw
     };
   }
@@ -872,7 +954,7 @@
     var dl = $("#staffList");
     while (dl.firstChild) dl.removeChild(dl.firstChild);
     if (!f) return;
-    var keys = ["접수일시", "선택언어", "이름", "생년월일", "연락처", "왓츠앱", "방문경로", "01 고민 부위", "02 받아본 시술", "03 최근 6개월 시술", "04 복용 중인 약", "05 알레르기/특이사항", "06 목/바디 관심"];
+    var keys = ["접수일시", "선택언어", "이름", "생년월일", "연락처", "왓츠앱", "방문경로", "01 고민 부위", "02 받아본 시술", "03 최근 6개월 시술", "04 복용 중인 약", "05 시술 관리 시 조심해야 할 부분", "06 알레르기/특이사항", "07 목/바디 관심"];
     keys.forEach(function (k) {
       var dt = document.createElement("dt"); dt.textContent = k;
       var dd = document.createElement("dd"); dd.textContent = f[k] || "-";
