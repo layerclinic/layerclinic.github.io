@@ -78,6 +78,7 @@
   h1{margin:0 0 6px;font-size:22px;line-height:1.3;letter-spacing:-.02em;font-weight:700;color:var(--ink)}
   .sub{margin:0 0 20px;font-size:13.5px;line-height:1.6;color:var(--ink-soft)}
 
+  .sub:empty{margin-bottom:12px}
   .field{margin:0 0 14px}
   .field > label{display:block;font-size:13px;font-weight:600;color:var(--ink);margin:0 0 6px;letter-spacing:-.005em}
   .req{color:var(--brown);margin-left:2px}
@@ -156,6 +157,29 @@
   .ref-row .ref-opt{flex:1 1 auto;min-width:0}
   .ref-row .ref-name{flex:1 1 110px;width:auto;min-width:0;min-height:46px;padding:10px 12px}
 
+  /* 한국어 방문 경로: 큰 선택지 7개만 먼저 보이고, 묶음을 고르면 바로 아래에 세부 보기가 열린다 */
+  .src-hint{margin:-4px 0 12px;font-size:12.5px;line-height:1.5;color:var(--ink-soft)}
+  .src-sub{grid-column:1 / -1;padding:12px;border-radius:12px;background:var(--brown-soft);min-width:0}
+  .src-sub-title{margin:0 0 9px;font-size:13px;font-weight:600;color:var(--brown)}
+  .src-sub-list{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+  .src-sub .chip{background:var(--card)}
+  .src-sub .chip.on{background:var(--accent)}
+
+  /* 방문 경로 아이콘: 동그라미는 숨기고(키보드 선택은 그대로) 아이콘과 체크로 보여준다 */
+  #sourceKo .opt{position:relative;min-height:56px;padding:10px 12px}
+  #sourceKo .opt input{position:absolute;opacity:0;pointer-events:none}
+  #sourceKo .opt.on{border-color:var(--brown);background:var(--brown-soft);box-shadow:inset 0 0 0 1px var(--brown);font-weight:700}
+  #sourceKo .opt.on::after{content:"\2713";position:absolute;top:-7px;right:-5px;width:20px;height:20px;border-radius:50%;background:var(--brown);color:#fff;font-size:12px;font-weight:700;line-height:20px;text-align:center}
+  .src-ico{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;color:#fff}
+  .ico-text{font:800 12.5px/1 Arial,sans-serif;letter-spacing:-.03em}
+  .src-logo{width:auto;gap:4px}
+  .src-ico img,.chip-ico img{display:block;width:36px;height:36px;border-radius:9px;box-shadow:0 0 0 1px rgba(31,38,35,.1)}
+  .chip-ico img{width:24px;height:24px;border-radius:6px}
+  .src-logo img:nth-last-child(n+3),.src-logo img:nth-last-child(n+3) ~ img{width:30px;height:30px;border-radius:7.5px}
+  .src-ico svg,.chip-ico svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .chip-ico{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:22px;height:22px;margin:0 7px 0 -4px;border-radius:6px;font:800 13px/1 Arial,sans-serif;color:#fff}
+  .chip-ico svg{width:16px;height:16px}
+
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;min-width:0;max-width:100%}
   .chip{
     display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px;
@@ -172,11 +196,27 @@
   .none-label input{width:17px;height:17px;margin:0;accent-color:var(--brown)}
   .sec-head .none-label{margin-left:auto;float:none}
 
+  /* 한국어 화면: 글자와 누르는 칸을 조금 크게 */
+  html:lang(ko) .sec-head h2{font-size:16.5px}
+  html:lang(ko) .field > label{font-size:14.5px}
+  html:lang(ko) .opt{font-size:15.5px;min-height:50px}
+  html:lang(ko) .chip{font-size:15.5px;min-height:46px;padding:9px 16px}
+  html:lang(ko) .src-hint,html:lang(ko) .q-hint{font-size:13.5px}
+  .q-hint{margin:-5px 0 11px;font-size:12.5px;line-height:1.5;color:var(--ink-soft)}
+  .q-err{margin:9px 0 0;font-size:13.5px;font-weight:600;line-height:1.5;color:var(--err)}
+
   .other-wrap{margin-top:10px}
   .other-wrap[hidden]{display:none}
 
   /* ---------- actions ---------- */
-  .privacy{margin:18px 2px 0;font-size:12px;line-height:1.6;color:#8a8379}
+  .consent{display:flex;flex-direction:column;gap:8px}
+  .consent .opt{align-items:flex-start;line-height:1.45}
+  .consent .opt input{margin-top:1px}
+  .consent.need .opt:not(.on){border-color:var(--err);background:#fbeeeb}
+  .consent-more{border:1px solid var(--line);border-radius:12px;background:var(--field);font-size:12.5px;line-height:1.6;color:var(--ink-soft)}
+  .consent-more summary{cursor:pointer;padding:11px 13px;font-weight:600}
+  .consent-more ul{margin:0;padding:0 14px 12px 30px}
+  .consent-more li + li{margin-top:5px}
   .submit{
     display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;
     margin-top:16px;border-radius:14px;border:1px solid transparent;
@@ -295,6 +335,48 @@
           <div class="sec-head" style="border:0;padding:0;margin-bottom:10px">
             <h2 id="secSource" data-i18n="source">Source of Visit</h2>
           </div>
+          <!-- 한국어 전용 방문 경로 (구글시트 "마케팅 진행중 > 문진표 보기" 국내 칸 기준) -->
+          <div id="sourceKo" hidden>
+          <p class="src-hint">하나만 골라 주세요.</p>
+          <div class="grid2" role="radiogroup" aria-labelledby="secSource">
+            <label class="opt"><input type="radio" name="srcKoCat" value="search"><i class="src-ico" style="background:#3d6fb4" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></i><span>검색</span></label>
+            <label class="opt"><input type="radio" name="srcKoCat" value="insta"><i class="src-ico src-logo" aria-hidden="true"><img src="../assets/source/instagram.png" alt="" width="36" height="36"></i><span>인스타</span></label>
+            <div class="src-sub" data-src-sub="search" role="radiogroup" aria-label="어디서 검색하셨나요?" hidden>
+              <p class="src-sub-title">어디서 검색하셨나요?</p>
+              <div class="src-sub-list">
+                <label class="chip"><input type="radio" name="srcKoSub" value="ai"><i class="chip-ico" aria-hidden="true"><img src="../assets/source/chatgpt.png" alt="" width="36" height="36"></i><span>AI 검색</span></label>
+                <label class="chip"><input type="radio" name="srcKoSub" value="naver"><i class="chip-ico" aria-hidden="true"><img src="../assets/source/naver.png" alt="" width="36" height="36"></i><span>네이버 검색</span></label>
+                <label class="chip"><input type="radio" name="srcKoSub" value="google"><i class="chip-ico" aria-hidden="true"><img src="../assets/source/google.png" alt="" width="36" height="36"></i><span>구글 검색</span></label>
+              </div>
+            </div>
+            <div class="src-sub" data-src-sub="insta" role="radiogroup" aria-label="어느 인스타를 보셨나요?" hidden>
+              <p class="src-sub-title">어느 인스타를 보셨나요?</p>
+              <div class="src-sub-list">
+                <label class="chip"><input type="radio" name="srcKoSub" value="insta_own"><span>레이어의원 인스타</span></label>
+                <label class="chip"><input type="radio" name="srcKoSub" value="insta_etc"><span>그 외 인스타</span></label>
+              </div>
+            </div>
+            <label class="opt"><input type="radio" name="srcKoCat" value="blog"><i class="src-ico" style="background:#03a94d" aria-hidden="true"><b class="ico-text">blog</b></i><span>블로그</span></label>
+            <label class="opt"><input type="radio" name="srcKoCat" value="threads"><i class="src-ico src-logo" aria-hidden="true"><img src="../assets/source/threads.png" alt="" width="36" height="36"></i><span>스레드</span></label>
+            <div class="src-sub" data-src-sub="blog" role="radiogroup" aria-label="어느 블로그를 보셨나요?" hidden>
+              <p class="src-sub-title">어느 블로그를 보셨나요?</p>
+              <div class="src-sub-list">
+                <label class="chip"><input type="radio" name="srcKoSub" value="blog_own"><span>레이어의원 블로그</span></label>
+                <label class="chip"><input type="radio" name="srcKoSub" value="blog_etc"><span>그 외 블로그</span></label>
+              </div>
+            </div>
+            <label class="opt opt-wide"><input type="radio" name="srcKoCat" value="referral"><i class="src-ico" style="background:#d98032" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.300"/><path d="M3 19.500c0-3.500 2.600-5.500 6-5.500s6 2 6 5.500"/><path d="M15.500 5a3.200 3.200 0 0 1 0 6M17.500 14.300c2.200.700 3.500 2.500 3.500 5.200"/></svg></i><span>지인 소개</span></label>
+            <div class="opt-wide" id="srcKoRefWrap" hidden>
+              <input id="srcKoRefName" type="text" autocomplete="off" placeholder="소개해 주신 분 성함" aria-label="소개해 주신 분 성함">
+            </div>
+            <label class="opt opt-wide"><input type="radio" name="srcKoCat" value="apps"><i class="src-ico src-logo" aria-hidden="true"><img src="../assets/source/gangnamunni.png" alt="" width="36" height="36"><img src="../assets/source/babitalk.png" alt="" width="36" height="36"><img src="../assets/source/yeoshin.png" alt="" width="36" height="36"></i><span>강남언니·바비톡·여신티켓</span></label>
+            <label class="opt opt-wide"><input type="radio" name="srcKoCat" value="other"><i class="src-ico" style="background:#8a8379" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M9.700 9.500a2.400 2.400 0 1 1 3.500 2.200c-.800.400-1.200.900-1.200 1.800"/><path d="M12 16.500v.100"/></svg></i><span>그 외 / 기억 안 남</span></label>
+            <div class="opt-wide" id="srcKoOtherWrap" hidden>
+              <input id="srcKoOther" type="text" autocomplete="off" placeholder="어떻게 알게 되셨는지 적어 주세요" aria-label="그 외 방문 경로">
+            </div>
+          </div>
+          </div>
+
           <div class="grid2" role="group" aria-labelledby="secSource" id="sourceOpts">
             <label class="opt" data-zh-only hidden><input type="checkbox" name="source" value="xiaohongshu"><span data-i18n="src_xiaohongshu">小红书</span></label>
             <label class="opt" data-zh-only hidden><input type="checkbox" name="source" value="douyin"><span data-i18n="src_douyin">抖音</span></label>
@@ -330,7 +412,7 @@
             <label class="chip"><input type="checkbox" name="concern" value="redness"><span data-i18n="c_redness">Redness</span></label>
             <label class="chip"><input type="checkbox" name="concern" value="brightening"><span data-i18n="c_brightening">Brightening / Tone</span></label>
           </div>
-          <textarea id="concernsOther" name="concernsOther" rows="3" data-i18n-placeholder="phConcernsOther" placeholder="Tell us about any other concerns"></textarea>
+          <textarea id="concernsOther" name="concernsOther" aria-labelledby="sec01" rows="3" data-i18n-placeholder="phConcernsOther" placeholder="Tell us about any other concerns"></textarea>
         </section>
 
         <section class="sec" aria-labelledby="sec02">
@@ -338,6 +420,16 @@
             <span class="num">02</span>
             <h2 id="sec02" data-i18n="secPast">Treatments you've had before</h2>
             <label class="none-label"><input type="checkbox" id="pastNone" name="pastNone"><span data-i18n="none">None</span></label>
+          </div>
+          <p class="q-hint" data-ko-only hidden>여러 개 골라도 돼요.</p>
+          <div class="chips" role="group" aria-labelledby="sec02" data-ko-only data-ko-q="past" hidden>
+            <label class="chip"><input type="checkbox" name="koq_past" value="없음"><span>없음</span></label>
+            <label class="chip"><input type="checkbox" name="koq_past" value="보톡스"><span>보톡스</span></label>
+            <label class="chip"><input type="checkbox" name="koq_past" value="필러"><span>필러</span></label>
+            <label class="chip"><input type="checkbox" name="koq_past" value="레이저"><span>레이저</span></label>
+            <label class="chip"><input type="checkbox" name="koq_past" value="리프팅"><span>리프팅</span></label>
+            <label class="chip"><input type="checkbox" name="koq_past" value="스킨부스터"><span>스킨부스터</span></label>
+            <label class="chip"><input type="checkbox" name="koq_past" value="그 외"><span>그 외</span></label>
           </div>
           <textarea id="past" name="past" rows="3" data-i18n-placeholder="phPast" placeholder="e.g. Botox, filler, laser, lifting (any time before)"></textarea>
         </section>
@@ -348,6 +440,17 @@
             <h2 id="sec03" data-i18n="sec02">Treatment in the past 6 months</h2>
             <label class="none-label"><input type="checkbox" id="treatmentsNone" name="treatmentsNone"><span data-i18n="none">None</span></label>
           </div>
+          <p class="q-hint" data-ko-only hidden>여러 개 골라도 돼요.</p>
+          <div class="chips" role="group" aria-labelledby="sec03" data-ko-only data-ko-q="treatments" hidden>
+            <label class="chip"><input type="checkbox" name="koq_treatments" value="없음"><span>없음</span></label>
+            <label class="chip"><input type="checkbox" name="koq_treatments" value="보톡스"><span>보톡스</span></label>
+            <label class="chip"><input type="checkbox" name="koq_treatments" value="필러"><span>필러</span></label>
+            <label class="chip"><input type="checkbox" name="koq_treatments" value="레이저"><span>레이저</span></label>
+            <label class="chip"><input type="checkbox" name="koq_treatments" value="리프팅"><span>리프팅</span></label>
+            <label class="chip"><input type="checkbox" name="koq_treatments" value="스킨부스터"><span>스킨부스터</span></label>
+            <label class="chip"><input type="checkbox" name="koq_treatments" value="고우리"><span>고우리</span></label>
+            <label class="chip"><input type="checkbox" name="koq_treatments" value="그 외"><span>그 외</span></label>
+          </div>
           <textarea id="treatments" name="treatments" rows="3" data-i18n-placeholder="phTreatments" placeholder="e.g. Botox, filler, laser, lifting"></textarea>
         </section>
 
@@ -357,6 +460,10 @@
             <h2 id="sec04" data-i18n="sec03">Current medications</h2>
             <label class="none-label"><input type="checkbox" id="medicationsNone" name="medicationsNone"><span data-i18n="none">None</span></label>
           </div>
+          <div class="chips" role="group" aria-labelledby="sec04" data-ko-only data-ko-q="medications" hidden>
+            <label class="chip"><input type="checkbox" name="koq_medications" value="없음"><span>없음</span></label>
+            <label class="chip"><input type="checkbox" name="koq_medications" value="있음"><span>있음</span></label>
+          </div>
           <textarea id="medications" name="medications" rows="3" data-i18n-placeholder="phMedications" placeholder="e.g. oral medication, supplements"></textarea>
         </section>
 
@@ -365,11 +472,12 @@
             <span class="num">05</span>
             <h2 id="sec05" data-i18n="secPrec">Precautions for treatment &amp; care</h2>
           </div>
+          <p class="q-hint" data-ko-only hidden>여러 개 골라도 돼요.</p>
           <div class="grid2 stack" role="group" aria-labelledby="sec05" id="precautionOpts">
+            <label class="opt"><input type="checkbox" name="precaution" value="device"><span data-i18n="p_device">Pacemaker / defibrillator</span></label>
             <label class="opt"><input type="checkbox" name="precaution" value="jaw"><span data-i18n="p_jaw">Jaw or facial contouring surgery</span></label>
             <label class="opt"><input type="checkbox" name="precaution" value="tattoo"><span data-i18n="p_tattoo">Tattoos / semi-permanent makeup</span></label>
             <label class="opt"><input type="checkbox" name="precaution" value="dental"><span data-i18n="p_dental">Dental implants, braces, or retainers</span></label>
-            <label class="opt"><input type="checkbox" name="precaution" value="device"><span data-i18n="p_device">Pacemaker / defibrillator</span></label>
             <label class="opt"><input type="checkbox" name="precaution" value="none"><span data-i18n="none">None</span></label>
             <label class="opt"><input type="checkbox" name="precaution" value="other"><span data-i18n="src_other">Other</span></label>
           </div>
@@ -383,6 +491,10 @@
             <span class="num">06</span>
             <h2 id="sec06" data-i18n="sec04">Allergies or other concerns</h2>
             <label class="none-label"><input type="checkbox" id="allergiesNone" name="allergiesNone"><span data-i18n="none">None</span></label>
+          </div>
+          <div class="chips" role="group" aria-labelledby="sec06" data-ko-only data-ko-q="allergies" hidden>
+            <label class="chip"><input type="checkbox" name="koq_allergies" value="없음"><span>없음</span></label>
+            <label class="chip"><input type="checkbox" name="koq_allergies" value="있음"><span>있음</span></label>
           </div>
           <textarea id="allergies" name="allergies" rows="3" data-i18n-placeholder="phAllergies" placeholder="e.g. allergies, pregnancy, medical conditions"></textarea>
         </section>
@@ -399,9 +511,27 @@
           </div>
         </section>
 
+        <section class="sec" aria-labelledby="secConsent">
+          <div class="sec-head"><h2 id="secConsent" data-i18n="agTitle">Privacy consent</h2></div>
+          <div class="consent" id="consentBox">
+            <label class="opt"><input type="checkbox" id="agreePersonal"><span data-i18n="agPersonal"></span></label>
+            <label class="opt"><input type="checkbox" id="agreeHealth"><span data-i18n="agHealth"></span></label>
+            <details class="consent-more">
+              <summary data-i18n="agMore">Details</summary>
+              <ul>
+              <li data-i18n="agItems1"></li>
+              <li data-i18n="agItems2"></li>
+              <li data-i18n="agPurpose"></li>
+              <li data-i18n="agStore"></li>
+              <li data-i18n="agKeep"></li>
+              <li data-i18n="agRefuse"></li>
+              </ul>
+            </details>
+          </div>
+        </section>
+
         <div class="form-error" id="formError" role="alert" aria-live="assertive"></div>
 
-        <p class="privacy" data-i18n="privacy">Your information is used only for your clinic visit.</p>
         <button type="submit" class="submit" id="submitBtn" data-i18n="submit">Submit</button>
       </form>
     </div>
@@ -463,6 +593,22 @@
       referral: "지인 소개",
       other: "기타"
     },
+    /* 한국어 화면 방문 경로 — 저장값은 닥터팔레트 태그와 똑같이 맞춘다 */
+    sourceKo: {
+      ai: "AI검색",
+      naver: "네이버검색",
+      google: "구글검색",
+      insta_own: "인스타-국내",
+      insta_etc: "인스타-외부",
+      threads: "스레드-국내",
+      blog_own: "블로그-레이어",
+      blog_etc: "블로그-외부",
+      apps: "강언,바비톡,여신",
+      referral: "지인소개",
+      other: "그 외 / 기억 안 남"
+    },
+    /* 묶음만 고르고 세부 보기를 안 골랐을 때 */
+    sourceKoCat: { search: "검색", insta: "인스타", blog: "블로그" },
     concern: {
       lifting: "리프팅/탄력",
       pores: "모공/피부결",
@@ -513,7 +659,17 @@
       secBody: "Are you also interested in neck or body treatments?",
       b_neck: "Neck", b_body: "Body", b_none: "Not interested",
       none: "None",
-      privacy: "Your information is used only for your clinic visit.",
+      agTitle: "Privacy consent",
+      agPersonal: "(Required) I agree to the collection and use of my personal information.",
+      agHealth: "(Required) I agree to the collection and use of my health information.",
+      agMore: "View details",
+      agItems1: "Personal information: name, date of birth, phone number, WhatsApp, how you found us",
+      agItems2: "Health information: areas of concern, past treatments, medications, precautions, allergies and medical conditions, treatment interests",
+      agPurpose: "Purpose: registration and consultation, checking treatment safety, statistics on how patients find us",
+      agKeep: "Retention in the chart: if you receive care, for the period required by Korean medical law; otherwise 1 year from collection",
+      agStore: "Storage: your answers are kept in Google Forms and Google Sheets for up to 2 weeks and then deleted. They are transferred to and kept in our clinic's electronic chart (Doctor Palette).",
+      agRefuse: "You may decline. In that case this online form cannot be submitted, so please speak to the front desk.",
+      errConsent: "Please check both privacy consent boxes.",
       submit: "Submit", submitting: "Submitting…",
       errRequired: "Please enter your name.",
       errSend: "Something went wrong. Please try again or let the front desk know.",
@@ -526,34 +682,44 @@
       htmlLang: "ko",
       docTitle: "문진표 · LAYER CLINIC 레이어의원",
       heading: "문진표",
-      lead: "방문 전에 아래 문진표를 작성해 주세요.",
+      lead: "",
       name: "이름", phName: "이름을 입력해 주세요",
       birthday: "생년월일", phBirthday: "YYYY-MM-DD (예: 1995-08-12)",
       phone: "연락처", phPhone: "예) 010-0000-0000",
       ccLabel: "국가코드", ccOther: "직접입력", phCC: "+국가코드",
       whatsapp: "왓츠앱", phWhatsapp: "예) +82 10-0000-0000",
-      source: "방문 경로",
+      source: "어디서 처음 알게 되셨나요?",
       src_ai_search: "AI 검색", src_instagram: "인스타그램", src_threads: "스레드", src_youtube: "유튜브", src_blog: "블로그",
       src_beauty_apps: "강남언니·바비톡·여신티켓", src_korean_air: "대한항공",
       src_referral: "지인 소개", src_other: "기타",
       phReferralName: "지인 이름",
       phSourceOther: "내용을 입력해 주세요",
-      sec01: "고민 부위",
+      sec01: "어떤 점이 고민이세요?",
       c_lifting: "리프팅/탄력", c_pores: "모공/피부결", c_pigment: "색소/기미",
       c_acne: "여드름/흉터", c_wrinkles: "주름/잔주름", c_redness: "홍조", c_brightening: "미백/톤개선",
-      phConcernsOther: "그 밖에 고민이 있다면 적어 주세요",
-      secPast: "받아본 시술", phPast: "예) 보톡스, 필러, 레이저, 리프팅 (시기 상관없이)",
-      sec02: "최근 6개월 내 시술 이력", phTreatments: "예) 보톡스, 필러, 레이저, 리프팅",
-      sec03: "현재 복용 중인 약", phMedications: "예) 복용 중인 약, 영양제",
-      sec04: "알레르기 및 기타 특이사항", phAllergies: "예) 알레르기, 임신, 질환",
-      secPrec: "시술 관리 시 조심해야 할 부분",
+      phConcernsOther: "예) 탄력이 떨어졌어요, 세르프에 관심 있어요",
+      secPast: "지금까지 받아본 시술이 있으세요?", phPast: "어떤 시술인지 적어 주세요",
+      sec02: "최근 6개월 안에 받은 시술이 있으세요?", phTreatments: "어떤 시술인지 적어 주세요",
+      sec03: "지금 드시는 약이 있으세요?", phMedications: "약이나 영양제 이름을 적어 주세요",
+      sec04: "알레르기나 미리 알려주실 점이 있으세요?", phAllergies: "예) 약 알레르기, 임신·수유, 앓고 있는 질환",
+      secPrec: "시술할 때 조심해야 할 부분이 있으세요?",
       p_jaw: "양악·윤곽", p_tattoo: "문신·반영구",
       p_dental: "임플란트·치아교정·유지장치", p_device: "심박조율기·제세동기",
       phPrecOther: "내용을 입력해 주세요",
-      secBody: "목이나 바디도 관심이 있으신가요?",
+      secBody: "목이나 바디도 관심이 있으세요?",
       b_neck: "목", b_body: "바디", b_none: "관심없음",
       none: "없음",
-      privacy: "입력하신 정보는 진료 목적으로만 사용됩니다.",
+      agTitle: "개인정보 수집·이용 동의",
+      agPersonal: "(필수) 개인정보 수집·이용에 동의합니다.",
+      agHealth: "(필수) 건강정보(민감정보) 수집·이용에 동의합니다.",
+      agMore: "자세히 보기",
+      agItems1: "개인정보: 이름, 생년월일, 연락처, 방문 경로",
+      agItems2: "건강정보: 고민 부위, 시술 이력, 복용 중인 약, 시술 시 조심할 부분, 알레르기·질환 등 특이사항, 관심 부위",
+      agPurpose: "이용 목적: 진료 접수와 상담, 안전한 시술을 위한 확인, 방문 경로 통계",
+      agKeep: "전자차트 보유 기간: 진료를 받으신 경우 의료법 등 관계 법령이 정한 기간, 그 외에는 수집일로부터 1년",
+      agStore: "보관 방법: 구글 설문지와 구글 시트에는 최대 2주 동안만 보관한 뒤 삭제하고, 병원 전자차트(닥터팔레트)에 옮겨 보관합니다.",
+      agRefuse: "동의하지 않으실 수 있습니다. 이 경우 온라인 문진표를 제출할 수 없으니 데스크에 말씀해 주세요.",
+      errConsent: "개인정보 동의 칸 2개를 모두 체크해 주세요.",
       submit: "제출하기", submitting: "제출 중…",
       errRequired: "이름을 입력해 주세요.",
       errSend: "전송에 실패했어요. 다시 시도하거나 데스크에 알려 주세요.",
@@ -593,7 +759,17 @@
       secBody: "首やボディの施術にもご興味はありますか？",
       b_neck: "首", b_body: "ボディ", b_none: "興味なし",
       none: "なし",
-      privacy: "ご入力いただいた情報は診療の目的にのみ使用いたします。",
+      agTitle: "個人情報の収集・利用への同意",
+      agPersonal: "（必須）個人情報の収集・利用に同意します。",
+      agHealth: "（必須）健康情報の収集・利用に同意します。",
+      agMore: "詳細を見る",
+      agItems1: "個人情報：氏名、生年月日、電話番号、WhatsApp、ご来院のきっかけ",
+      agItems2: "健康情報：お悩みの部位、施術歴、服用中のお薬、施術時の注意点、アレルギー・持病など、関心のある部位",
+      agPurpose: "利用目的：受付とカウンセリング、安全な施術のための確認、ご来院のきっかけの統計",
+      agKeep: "電子カルテの保有期間：診療を受けられた場合は韓国の医療法などで定められた期間、それ以外は収集日から1年",
+      agStore: "保管方法：GoogleフォームとGoogleスプレッドシートには最長2週間のみ保管したのち削除し、当院の電子カルテ（Doctor Palette）に移して保管します。",
+      agRefuse: "同意されないことも可能です。その場合はオンライン問診票を送信できませんので、受付にお申し付けください。",
+      errConsent: "個人情報の同意欄を2つともチェックしてください。",
       submit: "送信する", submitting: "送信中…",
       errRequired: "お名前をご入力ください。",
       errSend: "送信できませんでした。もう一度お試しいただくか、受付にお知らせください。",
@@ -634,7 +810,17 @@
       secBody: "您对颈部或身体项目也有兴趣吗？",
       b_neck: "颈部", b_body: "身体", b_none: "不感兴趣",
       none: "无",
-      privacy: "您填写的信息仅用于诊疗。",
+      agTitle: "个人信息收集与使用同意",
+      agPersonal: "（必选）我同意收集和使用我的个人信息。",
+      agHealth: "（必选）我同意收集和使用我的健康信息。",
+      agMore: "查看详情",
+      agItems1: "个人信息：姓名、出生日期、电话号码、WhatsApp、了解渠道",
+      agItems2: "健康信息：关注的问题、治疗史、正在服用的药物、治疗注意事项、过敏及疾病等、感兴趣的部位",
+      agPurpose: "使用目的：就诊登记与咨询、确认治疗安全、了解渠道统计",
+      agKeep: "电子病历保存期限：接受诊疗者，按韩国医疗法等法规规定的期限保存；其他情况自收集之日起1年",
+      agStore: "保存方式：您填写的内容在Google表单和Google表格中最多保存2周，之后删除，并转存至本院电子病历系统（Doctor Palette）。",
+      agRefuse: "您可以不同意。此时无法提交在线问诊表，请告知前台。",
+      errConsent: "请勾选两项个人信息同意。",
       submit: "提交", submitting: "提交中…",
       errRequired: "请填写姓名。",
       errSend: "提交失败。请重试或告知前台。",
@@ -675,7 +861,17 @@
       secBody: "您對頸部或身體項目也有興趣嗎？",
       b_neck: "頸部", b_body: "身體", b_none: "不感興趣",
       none: "無",
-      privacy: "您填寫的資訊僅用於診療。",
+      agTitle: "個人資料蒐集與使用同意",
+      agPersonal: "（必選）我同意蒐集與使用我的個人資料。",
+      agHealth: "（必選）我同意蒐集與使用我的健康資料。",
+      agMore: "查看詳情",
+      agItems1: "個人資料：姓名、出生日期、電話號碼、WhatsApp、了解渠道",
+      agItems2: "健康資料：在意的問題、療程紀錄、目前服用的藥物、療程注意事項、過敏及疾病等、感興趣的部位",
+      agPurpose: "使用目的：就診登記與諮詢、確認療程安全、了解渠道統計",
+      agKeep: "電子病歷保存期限：接受診療者，依韓國醫療法等法規規定的期限保存；其他情況自蒐集日起1年",
+      agStore: "保存方式：您填寫的內容在Google表單與Google試算表中最多保存2週，之後刪除，並轉存至本院電子病歷系統（Doctor Palette）。",
+      agRefuse: "您可以不同意。此時無法送出線上問診表，請告知櫃檯。",
+      errConsent: "請勾選兩項個人資料同意。",
       submit: "提交", submitting: "提交中…",
       errRequired: "請填寫姓名。",
       errSend: "提交失敗。請重試或告知櫃檯。",
@@ -710,6 +906,7 @@
   /* ── Language switching ─────────────────────────────────────────────── */
   function setLang(lang) {
     if (!I18N[lang]) lang = "en";
+    carryKo(currentLang, lang);
     currentLang = lang;
     var t = I18N[lang];
     document.documentElement.lang = t.htmlLang;
@@ -754,6 +951,15 @@
     $("#whatsapp").disabled = hideWa;
     if (hideWa) $("#whatsapp").value = "";
 
+    // 방문 경로: 한국어는 전용 보기, 다른 언어는 기존 보기. 안 보이는 쪽 선택은 비운다
+    var isKo = (lang === "ko");
+    $$("[data-ko-only]").forEach(function (el) { el.hidden = !isKo; });
+    $$(".none-label").forEach(function (el) { el.hidden = isKo; });
+    $("#sourceKo").hidden = !isKo;
+    $("#sourceOpts").hidden = isKo;
+    $$(isKo ? 'input[name="source"]' : 'input[name="srcKoCat"]').forEach(function (i) { i.checked = false; });
+    syncOpts();
+
     // submit / error text that may currently be shown
     var btn = $("#submitBtn");
     if (btn.disabled) btn.textContent = t.submitting;
@@ -766,7 +972,7 @@
     var t = I18N[currentLang];
     errorKind = kind; errorShowing = true;
     var box = $("#formError");
-    box.textContent = kind === "required" ? t.errRequired : t.errSend;
+    box.textContent = kind === "required" ? t.errRequired : kind === "consent" ? t.errConsent : t.errSend;
     box.classList.add("show");
   }
   function hideError() {
@@ -774,8 +980,126 @@
     $("#formError").classList.remove("show");
   }
 
+  /* ── 한국어 전용: 누르는 보기 + 모든 항목 필수 ───────────────────────── */
+  /* open 보기를 고르면 적는 칸이 열린다. 저장 칸과 형식은 다른 언어와 같다 */
+  var KO_Q = {
+    past: { none: "pastNone", open: "그 외" },
+    treatments: { none: "treatmentsNone", open: "그 외" },
+    medications: { none: "medicationsNone", open: "있음" },
+    allergies: { none: "allergiesNone", open: "있음" }
+  };
+  function koPicked(id) {
+    return $$('input[name="koq_' + id + '"]:checked').map(function (c) { return c.value; });
+  }
+  function koAnswer(id) {
+    var picked = koPicked(id), text = $("#" + id).value.trim();
+    if (picked.indexOf("없음") >= 0) return "없음";
+    var parts = picked.filter(function (v) { return v !== KO_Q[id].open; });
+    if (text) parts.push(text);
+    return parts.join(", ") || "-";
+  }
+  /* 언어를 바꿔도 적어 둔 답이 사라지지 않게 옮긴다 */
+  function carryKo(prev, next) {
+    if ((prev === "ko") === (next === "ko")) return;
+    Object.keys(KO_Q).forEach(function (id) {
+      var ta = $("#" + id), none = $("#" + KO_Q[id].none);
+      if (next === "ko") {
+        $$('input[name="koq_' + id + '"]').forEach(function (c) {
+          c.checked = none.checked ? c.value === "없음" : (c.value === KO_Q[id].open && !!ta.value.trim());
+        });
+      } else {
+        var a = koAnswer(id);
+        ta.value = (a === "-" || a === "없음") ? "" : a;
+      }
+    });
+    // 고민은 한국어에서 주관식이라, 눌러 둔 보기를 글로 옮긴다
+    if (next === "ko") {
+      var words = $$('input[name="concern"]:checked').map(function (c) { c.checked = false; return KO.concern[c.value]; });
+      var typed = $("#concernsOther").value.trim();
+      if (typed) words.push(typed);
+      $("#concernsOther").value = words.join(", ");
+    }
+    koTried = false;
+    koClearErrors();
+  }
+
+  var koTried = false;
+  function koDate(v) {
+    var m = /^(\d{4})[-.\/ ]?(\d{2})[-.\/ ]?(\d{2})$/.exec(v.trim());
+    if (!m) return "";
+    var d = new Date(+m[1], +m[2] - 1, +m[3]);
+    if (+m[1] < 1900 || d > new Date() || d.getMonth() !== +m[2] - 1 || d.getDate() !== +m[3]) return "";
+    return m[1] + "-" + m[2] + "-" + m[3];
+  }
+  function koRadio(name) { var r = $('input[name="' + name + '"]:checked'); return r ? r.value : ""; }
+  function koQuestion(id, what) {
+    var p = koPicked(id);
+    if (!p.length) return "하나 이상 골라 주세요. 없으면 '없음'을 눌러 주세요.";
+    return p.indexOf(KO_Q[id].open) >= 0 && !$("#" + id).value.trim() ? what : "";
+  }
+  /* [화면에서 찾을 칸, 빠졌을 때 안내 (문제없으면 빈 글자)] */
+  var KO_RULES = [
+    ["#name", function () { return $("#name").value.trim() ? "" : "이름을 적어 주세요."; }],
+    ["#birthday", function () { return koDate($("#birthday").value) ? "" : "생년월일 8자리를 적어 주세요. 예) 1995-08-12"; }],
+    ["#phone", function () {
+      if ($("#phoneCC").value === "other" && !$("#phoneCCCustom").value.trim()) return "국가코드를 적어 주세요.";
+      return $("#phone").value.replace(/\D/g, "").length >= 8 ? "" : "연락처를 적어 주세요.";
+    }],
+    ["#sourceKo", function () {
+      var c = koRadio("srcKoCat");
+      if (!c) return "하나를 골라 주세요. 기억이 안 나시면 '그 외 / 기억 안 남'을 눌러 주세요.";
+      return KO.sourceKoCat[c] && !koRadio("srcKoSub") ? "'" + KO.sourceKoCat[c] + "' 아래에 나온 보기 중 하나를 골라 주세요." : "";
+    }],
+    ["#concernsOther", function () {
+      return $("#concernsOther").value.trim() ? "" : "어떤 점이 고민인지 적어 주세요.";
+    }],
+    ["#past", function () { return koQuestion("past", "어떤 시술인지 적어 주세요."); }],
+    ["#treatments", function () { return koQuestion("treatments", "어떤 시술인지 적어 주세요."); }],
+    ["#medications", function () { return koQuestion("medications", "어떤 약인지 적어 주세요."); }],
+    ["#precautionOpts", function () {
+      if (!$('input[name="precaution"]:checked')) return "하나 이상 골라 주세요. 없으면 '없음'을 눌러 주세요.";
+      return $('input[name="precaution"][value="other"]').checked && !$("#precautionsOther").value.trim() ? "조심해야 할 내용을 적어 주세요." : "";
+    }],
+    ["#allergies", function () { return koQuestion("allergies", "알려주실 내용을 적어 주세요."); }],
+    ["#bodyOpts", function () { return $('input[name="bodyInterest"]:checked') ? "" : "하나 이상 골라 주세요. 관심이 없으면 '관심없음'을 눌러 주세요."; }],
+    ["#consentBox", function () { return $("#agreePersonal").checked && $("#agreeHealth").checked ? "" : I18N.ko.errConsent; }]
+  ];
+  function koClearErrors() {
+    $$(".q-err").forEach(function (p) { p.parentNode.removeChild(p); });
+    if (errorKind === "ko") hideError();
+  }
+  function koCheck(moveToFirst) {
+    koClearErrors();
+    var first = null, count = 0;
+    KO_RULES.forEach(function (r) {
+      var msg = r[1]();
+      if (!msg) return;
+      var box = $(r[0]).closest(".field, .sec");
+      var p = document.createElement("p");
+      p.className = "q-err"; p.textContent = msg;
+      box.appendChild(p);
+      first = first || box; count++;
+    });
+    if (!count) return true;
+    errorKind = "ko"; errorShowing = true;
+    $("#formError").textContent = "아직 답하지 않은 항목이 " + count + "개 있어요. 빨간 글씨가 있는 곳을 확인해 주세요.";
+    $("#formError").classList.add("show");
+    if (moveToFirst) first.scrollIntoView({ block: "center" });
+    return false;
+  }
+
   /* ── option state helpers ───────────────────────────────────────────── */
   function syncOpts() {
+    // 한국어: 누른 보기에 맞춰 '없음' 값과 적는 칸을 맞춘다
+    var koOn = currentLang === "ko";
+    Object.keys(KO_Q).forEach(function (id) {
+      var ta = $("#" + id), p = koPicked(id);
+      var open = !koOn || p.indexOf(KO_Q[id].open) >= 0;
+      if (koOn) $("#" + KO_Q[id].none).checked = p.indexOf("없음") >= 0;
+      if (!open) ta.value = "";
+      ta.hidden = !open;
+    });
+    $("#concernChips").hidden = koOn;
     $$(".opt").forEach(function (el) {
       var cb = el.querySelector("input");
       el.classList.toggle("on", cb.checked);
@@ -792,6 +1116,18 @@
     var refOn = $('input[name="source"][value="referral"]').checked;
     $("#sourceReferralName").hidden = !refOn;
     if (!refOn) $("#sourceReferralName").value = "";
+    // 한국어 방문 경로 — 고른 묶음의 세부 보기만 열고, 닫힌 쪽 값은 비운다
+    var koCat = $('input[name="srcKoCat"]:checked');
+    koCat = koCat ? koCat.value : "";
+    $$("[data-src-sub]").forEach(function (box) {
+      var open = box.getAttribute("data-src-sub") === koCat;
+      box.hidden = !open;
+      if (!open) $$("input", box).forEach(function (i) { i.checked = false; i.parentNode.classList.remove("on"); });
+    });
+    $("#srcKoRefWrap").hidden = koCat !== "referral";
+    if (koCat !== "referral") $("#srcKoRefName").value = "";
+    $("#srcKoOtherWrap").hidden = koCat !== "other";
+    if (koCat !== "other") $("#srcKoOther").value = "";
     // 05 사전 주의사항 "Other" reveal
     var precOtherOn = $('input[name="precaution"][value="other"]').checked;
     $("#precautionsOtherWrap").hidden = !precOtherOn;
@@ -805,7 +1141,38 @@
   }
 
   $$('input[name="source"]').forEach(function (cb) { cb.addEventListener("change", syncOpts); });
+  $$('input[name="srcKoCat"], input[name="srcKoSub"]').forEach(function (r) { r.addEventListener("change", syncOpts); });
   $$('input[name="concern"]').forEach(function (cb) { cb.addEventListener("change", syncOpts); });
+  Object.keys(KO_Q).forEach(function (id) {
+    var all = $$('input[name="koq_' + id + '"]');
+    all.forEach(function (c) {
+      c.addEventListener("change", function () {
+        if (c.checked) all.forEach(function (o) {
+          if (o !== c && (c.value === "없음" || o.value === "없음")) o.checked = false;
+        });
+        // 받아본 시술이 없으면 최근 6개월도 '없음'으로 채운다 (직접 고른 답은 그대로 둔다)
+        if (id === "past" && c.value === "없음" && c.checked && !koPicked("treatments").length) {
+          $('input[name="koq_treatments"][value="없음"]').checked = true;
+        }
+        syncOpts();
+      });
+    });
+  });
+  $("#birthday").addEventListener("blur", function () {
+    if (currentLang === "ko" && koDate(this.value)) this.value = koDate(this.value);
+  });
+  ["input", "change"].forEach(function (ev) {
+    $("#intakeForm").addEventListener(ev, function () { if (koTried && currentLang === "ko") koCheck(false); });
+  });
+  ["#agreePersonal", "#agreeHealth"].forEach(function (id) {
+    $(id).addEventListener("change", function () {
+      syncOpts();
+      if ($("#agreePersonal").checked && $("#agreeHealth").checked) {
+        $("#consentBox").classList.remove("need");
+        if (errorKind === "consent") hideError();
+      }
+    });
+  });
   $("#pastNone").addEventListener("change", syncOpts);
   $("#treatmentsNone").addEventListener("change", syncOpts);
   $("#medicationsNone").addEventListener("change", syncOpts);
@@ -854,6 +1221,17 @@
     }
   }
 
+  function koSourceLine() {
+    var c = $('input[name="srcKoCat"]:checked');
+    if (!c) return "-";
+    var sub = $('input[name="srcKoSub"]:checked');
+    if (KO.sourceKoCat[c.value]) return sub ? KO.sourceKo[sub.value] : KO.sourceKoCat[c.value] + " (세부 선택 안 함)";
+    var ref = $("#srcKoRefName").value.trim(), other = $("#srcKoOther").value.trim();
+    if (c.value === "referral" && ref) return KO.sourceKo.referral + " (" + ref + ")";
+    if (c.value === "other" && other) return "그 외: " + other;
+    return KO.sourceKo[c.value];
+  }
+
   function buildFields() {
     var lang = currentLang, t = I18N[lang];
     var checked = function (sel) { return $$(sel + ":checked").map(function (c) { return c.value; }); };
@@ -871,6 +1249,7 @@
     if (sourceOther) srcKo.push("기타: " + sourceOther);
     else if (srcKeys.indexOf("other") >= 0) srcKo.push("기타");
     var sourceLine = srcKo.join(", ") || "-";
+    if (lang === "ko") sourceLine = koSourceLine();
 
     /* 01 고민 부위 — 칩 선택값은 한국어 매핑 + 직접 입력 원문 */
     var concernOther = val("concernsOther");
@@ -879,6 +1258,7 @@
     var concernLine = cKo.join(", ") || "-";
 
     var txt = function (id, noneId) {
+      if (lang === "ko") return koAnswer(id);
       if ($("#" + noneId).checked) return "없음";
       var s = val(id);
       return s || "-";
@@ -929,6 +1309,7 @@
       if (k === "referral" && refName) return t.src_referral + " (" + refName + ")";
       return t["src_" + k];
     }).join(", ") || "-";
+    if (lang === "ko") srcOrig = sourceLine;
     var cOrig = cKeys.map(function (k) { return t["c_" + k]; });
     if (concernOther) cOrig.push(concernOther);
     var raw = "방문경로: " + srcOrig +
@@ -966,10 +1347,24 @@
     ev.preventDefault();
     hideError();
 
+    if (currentLang === "ko") {
+      koTried = true;
+      if (!koCheck(true)) return;
+      $("#birthday").value = koDate($("#birthday").value);
+    }
+
     var name = $("#name").value.trim();
     if (!name) {
       showError("required");
       $("#name").focus();
+      return;
+    }
+
+    /* 개인정보·건강정보 동의 2개를 모두 체크해야 제출된다 */
+    if (!$("#agreePersonal").checked || !$("#agreeHealth").checked) {
+      showError("consent");
+      $("#consentBox").classList.add("need");
+      $(!$("#agreePersonal").checked ? "#agreePersonal" : "#agreeHealth").focus();
       return;
     }
 
@@ -1028,6 +1423,9 @@
 
   $("#againBtn").addEventListener("click", function () {
     form.reset();
+    koTried = false;
+    koClearErrors();
+    $("#consentBox").classList.remove("need");
     syncOpts();
     ccTouched = false;
     setCC(CC_DEFAULT[currentLang] || "+1");
