@@ -1272,18 +1272,23 @@
     var pKeys = checked('input[name="precaution"]');
     var precNone = pKeys.indexOf("none") >= 0;
     var precOther = $('input[name="precaution"][value="other"]').checked ? val("precautionsOther") : "";
-    var precKo = [], precOrig = [];
+    var precKo = [], precOrig = [], precForm = [];
     if (precNone) {
-      precKo.push("없음"); precOrig.push(t.none);
+      precKo.push("없음"); precOrig.push(t.none); precForm.push("없음");
     } else {
       pKeys.filter(function (k) { return k !== "other" && k !== "none"; }).forEach(function (k) {
-        precKo.push(KO.precaution[k]); precOrig.push(t["p_" + k]);
+        precKo.push(KO.precaution[k]); precOrig.push(t["p_" + k]); precForm.push(KO.precaution[k]);
       });
-      if (precOther) { precKo.push("기타: " + precOther); precOrig.push(t.src_other + ": " + precOther); }
-      else if (pKeys.indexOf("other") >= 0) { precKo.push("기타"); precOrig.push(t.src_other); }
+      if (precOther) { precKo.push("기타: " + precOther); precOrig.push(t.src_other + ": " + precOther); precForm.push("기타"); }
+      else if (pKeys.indexOf("other") >= 0) { precKo.push("기타"); precOrig.push(t.src_other); precForm.push("기타"); }
     }
     var precautionLine = precKo.join(", ") || "-";
     var precautionRaw = precOrig.join(", ") || "-";
+    /* Google Form 05는 CHECKBOX(허용값 6개)라 보기 이름(precForm)만 따로 보낸다.
+       폼에 other 옵션이 없어 '기타' 직접 입력은 '기타' 체크로 보내고, 상세 내용은
+       06 알레르기/특이사항 칸 끝에 "[05 기타: ...]"로 붙여 유실되지 않게 한다 */
+    var allergiesForm = allergiesLine;
+    if (precOther) allergiesForm = (allergiesLine === "-" ? "" : allergiesLine + " ") + "[05 기타: " + precOther + "]";
 
     /* 연락처 — 국가코드 + 번호 (이미 +로 시작하면 그대로) */
     var ccSel = $("#phoneCC").value;
@@ -1337,9 +1342,10 @@
       "03 최근 6개월 시술": treatmentsLine,
       "04 복용 중인 약": medicationsLine,
       "05 시술 관리 시 조심해야 할 부분": precautionLine,
-      "06 알레르기/특이사항": allergiesLine,
+      "06 알레르기/특이사항": allergiesForm,
       "07 목/바디 관심": bodyLine,
-      "원문(참고)": raw
+      "원문(참고)": raw,
+      "_precForm": precForm
     };
   }
 
@@ -1379,7 +1385,13 @@
     /* Google Forms formResponse — 연결된 구글 시트에 실제 행이 추가됨 (no-cors) */
     var gParams = new URLSearchParams();
     Object.keys(FORM_ENTRY).forEach(function (k) {
+      if (k === "05 시술 관리 시 조심해야 할 부분") return; /* CHECKBOX 문항: 아래에서 고른 보기마다 따로 append */
       gParams.append(FORM_ENTRY[k], fields[k] || "");
+    });
+    /* 05는 고른 보기를 하나씩 entry.830792571로 따로 보낸다(시트에는 "A, B"로 기록된다).
+       아무것도 고르지 않았으면 아예 보내지 않는다 — '-' 같은 값은 Google Form이 400으로 거절한다 */
+    (fields._precForm || []).forEach(function (label) {
+      gParams.append(FORM_ENTRY["05 시술 관리 시 조심해야 할 부분"], label);
     });
     gParams.append("fvv", "1");
     gParams.append("pageHistory", "0");
