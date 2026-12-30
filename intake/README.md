@@ -14,8 +14,6 @@ QR 코드를 찍으면 열리며, 작성된 내용은 Google Form(연결된 시�
 ## 전송 구조
 
 1. **Google Forms** (`레이어의원 외국인 문진표`) → 연결된 Google Sheets `레이어의원 외국인 문진표(응답)` 에 실시간 행 추가
-   - https://docs.google.com/forms/d/1xa6woW0gVnmwAvkdO7OzhjVlAnY3H6rqg43mn2ELSq4/edit
-   - https://docs.google.com/spreadsheets/d/1SfHixKx4tX4-lksgEcCiQhFf0J8IQ-KXtldJcttIi4U/edit
    - `차트 복사용` 탭에서 환자별 7줄 차트 템플릿을 자동 생성(중국어·일본어는 `원문 (한국어 번역)`).
 2. **Formsubmit.co** → `layerclinickorea@gmail.com` 으로 한국어 라벨 정리 메일 발송
    - https://formsubmit.co/ajax/layerclinickorea@gmail.com (첫 제출 후 도착하는 Activate Form 메일에서 한 번 활성화)
